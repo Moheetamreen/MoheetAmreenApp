@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>Moheet Weds Amreen (Amirah) | Wedding Invitation Tracker</title>
+  <style>
+    :root {
+      --navy: #06285b;
+      --blue: #0d4b91;
+      --blue-light: #176bb0;
+      --gold: #d4af37;
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --wa: #25d366;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 64px;
+    }
+
+    /* Login Overlay Screen */
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, var(--blue-light) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+    .login-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      border-top: 4px solid var(--gold);
+      text-align: center;
+    }
+    .login-monogram {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: var(--navy);
+      border: 2px solid var(--gold);
+      color: #fff0b7;
+      font-weight: 700;
+      font-size: 19px;
+      display: grid;
+      place-items: center;
+    }
+    .login-card h2 { color: var(--navy); font-size: 20px; margin-bottom: 4px; }
+    .login-card p { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+    .login-field { text-align: left; margin-bottom: 14px; }
+    .login-field label { display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    .login-field input {
+      width: 100%; padding: 11px 13px; border: 1.5px solid #cbd5e1; border-radius: 9px; font-size: 14.5px; outline: none;
+    }
+    .login-field input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(13, 75, 145, 0.14); }
+    .login-error {
+      background: #fee2e2; color: #dc2626; font-size: 12.5px; font-weight: 600;
+      padding: 8px 10px; border-radius: 8px; margin-bottom: 14px; display: none;
+    }
+    .btn-login {
+      width: 100%; padding: 12px; background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: #fff; font-size: 15px; font-weight: 700; border: none; border-radius: 9px; cursor: pointer;
+    }
+
+    /* Header Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, var(--blue-light) 100%);
+      color: #fff; padding: 20px 14px; border-bottom: 3px solid var(--gold);
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 12px; }
+    .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+    .brand-title { display: flex; align-items: center; gap: 12px; }
+    .monogram {
+      width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--gold);
+      background: rgba(255, 255, 255, 0.1); display: grid; place-items: center;
+      font-weight: 700; font-size: 16px; color: #fff0b7; flex-shrink: 0;
+    }
+    .hero-text h1 { font-size: clamp(18px, 4.5vw, 27px); font-weight: 700; color: #fff4cf; line-height: 1.25; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 5px; font-size: 12.5px; color: #dbeafe; }
+    .badge-date {
+      background: rgba(212, 175, 55, 0.22); border: 1px solid var(--gold);
+      color: #fff0b7; padding: 2px 9px; border-radius: 999px; font-weight: 600;
+    }
+    .sync-badge {
+      padding: 2px 9px; border-radius: 999px; font-weight: 600; font-size: 11.5px;
+      background: rgba(22, 163, 74, 0.28); border: 1px solid #4ade80; color: #dcfce7;
+    }
+    .sync-badge.offline {
+      background: rgba(217, 119, 6, 0.35); border-color: #fbbf24; color: #fef3c7;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+    @media (min-width: 768px) { .hero-actions { width: auto; } }
+    .btn {
+      border: none; border-radius: 8px; padding: 10px 14px; font-size: 13px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px;
+    }
+    @media (max-width: 767px) { .hero-actions .btn { flex: 1 1 calc(50% - 4px); } }
+    .btn-gold { background: linear-gradient(135deg, #e7c66b, #d4af37); color: #06285b; }
+    .btn-outline-light { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.32); }
+    .btn-danger-light { background: rgba(239, 68, 68, 0.22); color: #fecaca; border: 1px solid rgba(252, 165, 165, 0.45); }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: #334155; }
+    .btn-warning-soft { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+
+    /* Stats Cards */
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px; }
+    @media (min-width: 768px) { .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
+    .stat-card {
+      background: var(--card); border-radius: 12px; padding: 14px 16px; border: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .stat-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .stat-val { font-size: 24px; font-weight: 800; margin-top: 2px; }
+    .stat-sub { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .stat-total .stat-val { color: var(--navy); }
+    .stat-invited .stat-val { color: var(--green); }
+    .stat-pending .stat-val { color: var(--amber); }
+    .stat-family .stat-val { color: var(--blue-light); }
+
+    /* Progress Bar */
+    .progress-wrap {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 16px; margin-top: 12px;
+    }
+    .progress-header { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    .progress-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--green)); width: 0%; transition: width 0.3s ease; }
+
+    /* Separate View Tabs (Pending vs Invited) */
+    .view-tabs { display: flex; gap: 10px; margin-top: 16px; }
+    .view-tab-btn {
+      flex: 1; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--border);
+      background: var(--card); color: #475569; font-size: 14px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.15s ease;
+    }
+    .view-tab-btn .tab-count { padding: 2px 9px; border-radius: 999px; font-size: 12px; background: #e2e8f0; color: #334155; }
+    .view-tab-btn.active-pending { background: #fffbeb; border-color: var(--amber); color: #92400e; }
+    .view-tab-btn.active-pending .tab-count { background: var(--amber); color: #fff; }
+    .view-tab-btn.active-invited { background: #f0fdf4; border-color: var(--green); color: #166534; }
+    .view-tab-btn.active-invited .tab-count { background: var(--green); color: #fff; }
+
+    /* Filter Bar */
+    .controls-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    }
+    .search-box { flex: 1 1 100%; }
+    @media (min-width: 768px) { .search-box { flex: 1; min-width: 220px; } }
+    .search-box input { width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; outline: none; }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; width: 100%; }
+    @media (min-width: 768px) { .filter-group { width: auto; } }
+    select.filter-select {
+      flex: 1 1 calc(50% - 4px); min-width: 120px; padding: 9px 10px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 13px; background: #fff; color: var(--text);
+    }
+
+    /* Selection Batch Action Bar */
+    .selection-bar {
+      display: none; background: #eff6ff; border: 1.5px solid var(--blue); border-radius: 12px;
+      padding: 10px 14px; margin-top: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .selection-bar.visible { display: flex; }
+    .selection-info { font-size: 13.5px; font-weight: 700; color: var(--navy); }
+    .selection-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Table & Mobile Cards */
+    .table-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; margin-top: 14px; overflow: hidden; }
+    .desktop-table { display: none; }
+    .mobile-cards { display: block; padding: 10px; }
+    @media (min-width: 860px) {
+      .desktop-table { display: block; overflow-x: auto; }
+      .mobile-cards { display: none; }
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+    thead { background: #f8fafc; border-bottom: 2px solid var(--border); }
+    th { padding: 12px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+    td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr.row-invited { background: #f0fdf4; }
+
+    .guest-mobile-card { border: 1px solid var(--border); border-radius: 12px; padding: 13px; margin-bottom: 10px; background: #fff; }
+    .guest-mobile-card.card-invited { background: #f0fdf4; border-color: #86efac; }
+    .gmc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .gmc-title-wrap { display: flex; align-items: flex-start; gap: 10px; }
+    .gmc-title-wrap input[type="checkbox"] { width: 19px; height: 19px; margin-top: 2px; accent-color: var(--blue); }
+    .gmc-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .gmc-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+    .gmc-actions {
+      display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px;
+      margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e2e8f0;
+    }
+    .gmc-actions .btn-sm { justify-content: center; padding: 8px 10px; font-size: 13px; }
+
+    .guest-name { font-weight: 700; color: var(--navy); font-size: 14.5px; }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+    .pill-invited { background: var(--green-bg); color: var(--green); }
+    .pill-pending { background: var(--amber-bg); color: var(--amber); }
+    .pill-muslim { background: #e0f2fe; color: #0369a1; }
+    .pill-hindu { background: #ffedd5; color: #c2410c; }
+    .pill-type { background: #f1f5f9; color: #475569; }
+
+    .unit-inline-input {
+      width: 56px; padding: 4px 6px; border: 1px solid #cbd5e1; border-radius: 6px;
+      font-size: 13px; font-weight: 700; text-align: center; color: var(--navy); background: #fff;
+    }
+    .unit-inline-wrap {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600;
+      color: #6d28d9; background: #f5f3ff; padding: 2px 6px 2px 8px; border-radius: 999px; border: 1px solid #ddd6fe;
+    }
+
+    .action-btns { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; }
+    .btn-sm {
+      padding: 6px 10px; font-size: 12px; border-radius: 7px; border: none;
+      cursor: pointer; font-weight: 600; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn-mark-invited { background: var(--green); color: #fff; }
+    .btn-reset { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-del { background: #fee2e2; color: #dc2626; padding: 6px 9px; }
+    input[type="checkbox"].row-chk { width: 17px; height: 17px; accent-color: var(--blue); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+      display: none; place-items: center; padding: 12px; z-index: 1000;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal { background: #fff; border-radius: 14px; width: 100%; max-width: 640px; max-height: 92vh; overflow-y: auto; }
+    .modal.modal-lg { max-width: 920px; }
+    .modal-header {
+      padding: 14px 18px; background: var(--navy); color: #fff;
+      display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--gold);
+    }
+    .modal-header h3 { font-size: 16px; color: #fff4cf; }
+    .close-btn { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; }
+    .modal-body { padding: 16px 18px; }
+    .modal-footer { padding: 12px 18px; background: #f8fafc; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit;
+    }
+
+    .tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; }
+    .tab-btn {
+      flex: 1; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: #f8fafc; font-weight: 600; font-size: 13px; cursor: pointer; color: #475569;
+    }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .bulk-grid-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .bulk-grid-table th { font-size: 11px; padding: 8px 6px; background: #f1f5f9; }
+    .bulk-grid-table td { padding: 5px 4px; border-bottom: 1px solid #e2e8f0; }
+    .bulk-grid-table input, .bulk-grid-table select { width: 100%; padding: 7px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; min-width: 75px; }
+
+    .wa-options-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 14px; }
+    @media (max-width: 520px) { .wa-options-4 { grid-template-columns: 1fr; } }
+    .wa-opt-card { border: 2px solid var(--border); border-radius: 10px; padding: 10px 12px; cursor: pointer; background: #f8fafc; }
+    .wa-opt-card.selected { border-color: var(--blue); background: #eff6ff; }
+    .wa-opt-card h4 { font-size: 13px; color: var(--navy); margin-bottom: 2px; }
+    .wa-opt-card p { font-size: 11px; color: var(--muted); }
+    .empty-state { text-align: center; padding: 36px 18px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <!-- Login Screen -->
+  <div class="login-overlay" id="loginScreen">
+    <div class="login-card">
+      <div class="login-monogram">M&amp;A</div>
+      <h2>Moheet Weds Amreen</h2>
+      <p>Wedding Invitation Tracker — Kripya Login Karein</p>
+      <form onsubmit="handleLogin(event)">
+        <div class="login-field">
+          <label for="loginUser">User ID</label>
+          <input type="text" id="loginUser" required placeholder="User ID dalein" autocomplete="username" />
+        </div>
+        <div class="login-field">
+          <label for="loginPass">Password</label>
+          <input type="password" id="loginPass" required placeholder="Password dalein" autocomplete="current-password" />
+        </div>
+        <div class="login-error" id="loginError">Galat User ID ya Password! Dobara koshish karein.</div>
+        <button type="submit" class="btn-login">🔒 Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Protected App Wrapper -->
+  <div id="appContent" style="display:none;">
+    <header class="hero-banner">
+      <div class="container">
+        <div class="hero-top">
+          <div class="brand-title">
+            <div class="monogram">M&amp;A</div>
+            <div class="hero-text">
+              <h1>Moheet Weds Amreen (Amirah)</h1>
+              <div class="hero-meta">
+                <span class="badge-date">📅 Marriage Date: 04 January 2027</span>
+                <span>📍 Miranpur Katra, Shahjahanpur</span>
+                <span class="sync-badge offline" id="syncStatus">⏳ Connecting Cloud...</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-gold" onclick="openAddModal()">+ Add Guest</button>
+            <button class="btn btn-outline-light" onclick="openBulkModal()">📥 Bulk Add</button>
+            <button class="btn btn-outline-light" onclick="syncFromCloud()">🔄 Refresh</button>
+            <button class="btn btn-outline-light" onclick="exportCSV()">⬇️ Export CSV</button>
+            <button class="btn btn-danger-light" onclick="resetAllStatus()">↺ Reset All</button>
+            <button class="btn btn-outline-light" onclick="logoutUser()">🚪 Logout</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Dashboard Stats -->
+      <section class="stats-grid">
+        <div class="stat-card stat-total">
+          <div>
+            <div class="stat-label">Total Guests</div>
+            <div class="stat-val" id="statTotal">0</div>
+            <div class="stat-sub" id="statTotalUnits">Total Members: 0</div>
+          </div>
+          <span style="font-size:24px;">👥</span>
+        </div>
+        <div class="stat-card stat-invited">
+          <div>
+            <div class="stat-label">Invited</div>
+            <div class="stat-val" id="statInvited">0</div>
+            <div class="stat-sub" id="statInvitedUnits">Members: 0</div>
+          </div>
+          <span style="font-size:24px;">✅</span>
+        </div>
+        <div class="stat-card stat-pending">
+          <div>
+            <div class="stat-label">Pending</div>
+            <div class="stat-val" id="statPending">0</div>
+            <div class="stat-sub" id="statPendingUnits">Members: 0</div>
+          </div>
+          <span style="font-size:24px;">⏳</span>
+        </div>
+        <div class="stat-card stat-family">
+          <div>
+            <div class="stat-label">With Family</div>
+            <div class="stat-val" id="statFamily">0</div>
+            <div class="stat-sub">Default Unit: 3</div>
+          </div>
+          <span style="font-size:24px;">👨‍👩‍👧‍👦</span>
+        </div>
+      </section>
+
+      <!-- Progress Bar -->
+      <div class="progress-wrap">
+        <div class="progress-header">
+          <span>Invitation Progress</span>
+          <span id="progressText">0% Invited (0 / 0)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <!-- Alag Tabs: Pending (Default) & Invited -->
+      <section class="view-tabs">
+        <button type="button" class="view-tab-btn active-pending" id="tabViewPending" onclick="switchViewTab('Pending')">
+          ⏳ Pending Guests <span class="tab-count" id="tabCountPending">0</span>
+        </button>
+        <button type="button" class="view-tab-btn" id="tabViewInvited" onclick="switchViewTab('Invited')">
+          ✅ Invited Guests <span class="tab-count" id="tabCountInvited">0</span>
+        </button>
+      </section>
+
+      <!-- Search & Filters -->
+      <section class="controls-card">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="🔍 Search Name, Moh/Vill, City, or Mobile..." oninput="renderViews()" />
+        </div>
+        <div class="filter-group">
+          <select id="religionFilter" class="filter-select" onchange="renderViews()">
+            <option value="ALL">Religion: All</option>
+            <option value="Muslim">Muslim</option>
+            <option value="Hindu">Hindu</option>
+          </select>
+          <select id="cityFilter" class="filter-select" onchange="renderViews()">
+            <option value="ALL">City: All</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Selected Guests Batch Action Bar -->
+      <section class="selection-bar" id="selectionBar">
+        <div class="selection-info">
+          ☑️ <span id="selectedCountText">0</span> guests selected
+        </div>
+        <div class="selection-actions">
+          <button type="button" class="btn btn-sm btn-mark-invited" id="batchMarkBtn" onclick="markSelectedInvited()">✅ Mark Selected Invited</button>
+          <button type="button" class="btn btn-sm btn-warning-soft" id="batchResetBtn" onclick="resetSelectedToPending()">↺ Reset Selected to Pending</button>
+          <button type="button" class="btn btn-sm btn-secondary" onclick="clearSelection()">Clear</button>
+        </div>
+      </section>
+
+      <!-- Guest List Container -->
+      <section class="table-card">
+        <div class="desktop-table">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:36px;"><input type="checkbox" id="selectAllChk" class="row-chk" onchange="toggleSelectAll(this.checked)" title="Select All Visible" /></th>
+                <th>#</th>
+                <th>Name</th>
+                <th>Moh / Vill</th>
+                <th>City</th>
+                <th>Mobile</th>
+                <th>Religion</th>
+                <th>Invite Type</th>
+                <th>Member Unit</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="guestTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="mobile-cards" id="mobileCardsContainer"></div>
+
+        <div id="emptyState" class="empty-state" style="display:none;"></div>
+      </section>
+    </main>
+
+    <!-- Modal 1: Add Single Guest -->
+    <div class="modal-backdrop" id="addModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>+ Add New Guest</h3>
+          <button class="close-btn" onclick="closeModal('addModal')">&times;</button>
+        </div>
+        <form onsubmit="saveSingleGuest(event)">
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Guest Name *</label>
+                <input type="text" id="fName" required placeholder="e.g. Sultan Ansari" />
+              </div>
+              <div class="form-group">
+                <label>Moh / Vill *</label>
+                <input type="text" id="fMoh" required placeholder="e.g. Islamnagar" />
+              </div>
+              <div class="form-group">
+                <label>City *</label>
+                <input type="text" id="fCity" required placeholder="e.g. Katra" />
+              </div>
+              <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="tel" id="fMobile" placeholder="10-digit mobile number" />
+              </div>
+              <div class="form-group">
+                <label>Religion *</label>
+                <select id="fReligion">
+                  <option value="Muslim">Muslim</option>
+                  <option value="Hindu">Hindu</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Invite Type *</label>
+                <select id="fType" onchange="onSingleInviteTypeChange()">
+                  <option value="Single">Single</option>
+                  <option value="With Family">With Family</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Member Unit *</label>
+                <input type="number" id="fUnits" min="1" max="50" value="1" required />
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeModal('addModal')">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Guest</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal 2: Bulk Add Guests -->
+    <div class="modal-backdrop" id="bulkModal">
+      <div class="modal modal-lg">
+        <div class="modal-header">
+          <h3>📥 Bulk Add Guests</h3>
+          <button class="close-btn" onclick="closeModal('bulkModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="tabs">
+            <button type="button" class="tab-btn active" id="tabPasteBtn" onclick="switchBulkTab('paste')">1. Excel Paste / CSV</button>
+            <button type="button" class="tab-btn" id="tabGridBtn" onclick="switchBulkTab('grid')">2. Multi-Row Grid</button>
+          </div>
+
+          <div id="bulkPastePane">
+            <p style="font-size:12.5px; color:#475569; margin-bottom:8px;">
+              Format: <b>Name | Moh/Vill | City | Mobile | Religion | Invite Type | Member Unit (Optional)</b> — With Family ka default 3 aur Single ka 1 rahega:
+            </p>
+            <input type="file" accept=".csv,.txt" onchange="handleCSVFile(event)" style="margin-bottom:10px; font-size:13px;" />
+            <textarea id="bulkPasteInput" rows="5" placeholder="Ramesh Kumar	Bazar	Katra	9876543210	Hindu	With Family	3&#10;Imran Khan	Islamnagar	Katra	9123456789	Muslim	Single	1" oninput="previewBulkPaste()"></textarea>
+            <div id="bulkPreviewWrap" style="margin-top:10px; display:none;">
+              <div style="font-size:12.5px; font-weight:700; color:var(--navy); margin-bottom:4px;" id="bulkPreviewCount"></div>
+              <div style="max-height:150px; overflow:auto; border:1px solid #e2e8f0; border-radius:8px;">
+                <table class="bulk-grid-table">
+                  <thead>
+                    <tr><th>Name</th><th>Moh/Vill</th><th>City</th><th>Mobile</th><th>Religion</th><th>Type</th><th>Unit</th></tr>
+                  </thead>
+                  <tbody id="bulkPreviewBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div style="margin-top:12px; text-align:right;">
+              <button type="button" class="btn btn-primary" onclick="saveBulkPasted()">Add Parsed Guests</button>
+            </div>
+          </div>
+
+          <div id="bulkGridPane" style="display:none;">
+            <div style="overflow-x:auto;">
+              <table class="bulk-grid-table">
+                <thead>
+                  <tr>
+                    <th>Name *</th><th>Moh/Vill *</th><th>City *</th><th>Mobile</th><th>Religion</th><th>Invite Type</th><th>Unit</th>
+                  </tr>
+                </thead>
+                <tbody id="bulkGridBody"></tbody>
+              </table>
+            </div>
+            <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between;">
+              <button type="button" class="btn btn-secondary" onclick="addBulkGridRows(3)">+ Add 3 Rows</button>
+              <button type="button" class="btn btn-primary" onclick="saveBulkGrid()">Save All Entered</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 3: WhatsApp Invitation Selector -->
+    <div class="modal-backdrop" id="waModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>📲 Select Invitation Message</h3>
+          <button class="close-btn" onclick="closeModal('waModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div style="margin-bottom:12px; font-size:14px;">
+            Guest: <strong id="waGuestName" style="color:var(--navy);"></strong> (<span id="waGuestMeta"></span>)
+          </div>
+
+          <div class="wa-options-4">
+            <div class="wa-opt-card" id="optOnlyDinner" onclick="selectWaTemplate('only_dinner')">
+              <h4>1. Khali Dinner (03 Jan)</h4>
+              <p>Sirf Dawat-e-Mandya Dinner ka message</p>
+            </div>
+            <div class="wa-opt-card" id="optOnlyWalima" onclick="selectWaTemplate('only_walima')">
+              <h4>2. Khali Walima (05 Jan)</h4>
+              <p>Sirf Dawat-e-Walima ka message</p>
+            </div>
+            <div class="wa-opt-card" id="optDinnerShadi" onclick="selectWaTemplate('dinner_shadi')">
+              <h4>3. Dinner + Shadi (03 &amp; 04 Jan)</h4>
+              <p>Dinner aur Nikah/Wedding ka message</p>
+            </div>
+            <div class="wa-opt-card" id="optShadiWalima" onclick="selectWaTemplate('shadi_walima')">
+              <h4>4. Shadi + Walima (04 &amp; 05 Jan)</h4>
+              <p>Nikah/Wedding aur Dawat-e-Walima ka message</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Message Preview (Editable):</label>
+            <textarea id="waMessageText" rows="9" style="font-size:13px; line-height:1.45;"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('waModal')">Cancel</button>
+          <button type="button" class="btn btn-wa" style="padding:10px 16px; border-radius:8px; font-weight:700; border:none; cursor:pointer;" onclick="sendWhatsAppNow()">
+            Send WhatsApp &amp; Mark Invited
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =================================================================
+    // ONLY YOUR FIREBASE REALTIME DATABASE LINK (REST API - No SDK Conflict)
+    // =================================================================
+    const FIREBASE_DB_URL = 'https://shadi-invitation-default-rtdb.asia-southeast1.firebasedatabase.app/moheet_amreen_guests.json';
+
+    const AUTH_USER = 'MoheetAmreen';
+    const AUTH_PASS = '04012027';
+    const AUTH_SESSION_KEY = 'moheet_amreen_auth_logged_in';
+
+    const STORAGE_KEY = 'moheet_amreen_wedding_guests_v5';
+    const INITIAL_GUESTS = [
+      {"id": 1, "name": "Sultan Ansari", "mohVill": "Islamnagar", "city": "Katra", "mobile": "7392830699", "religion": "Muslim", "inviteType": "With Family", "units": 3, "status": "Pending"},
+      {"id": 2, "name": "Aaftab", "mohVill": "Batlaiya", "city": "Katra", "mobile": "8953630599", "religion": "Muslim", "inviteType": "With Family", "units": 3, "status": "Pending"},
+      {"id": 3, "name": "Ahsan", "mohVill": "Kasrak", "city": "Katra", "mobile": "9198596982", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 4, "name": "Ajay", "mohVill": "Ramnagar Colony", "city": "Katra", "mobile": "9140465548", "religion": "Hindu", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 5, "name": "Akarsh", "mohVill": "Bazar", "city": "Katra", "mobile": "9696282932", "religion": "Hindu", "inviteType": "With Family", "units": 3, "status": "Pending"},
+      {"id": 6, "name": "Rishabh Prajapati", "mohVill": "Bazar", "city": "Katra", "mobile": "9696606094", "religion": "Hindu", "inviteType": "With Family", "units": 3, "status": "Pending"},
+      {"id": 7, "name": "Alam", "mohVill": "Kayasthan", "city": "Katra", "mobile": "8601421371", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 8, "name": "Makannu", "mohVill": "Jan Sewa Hospital", "city": "Katra", "mobile": "9793664202", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 9, "name": "Anas Khan", "mohVill": "Pihani", "city": "Hardoi", "mobile": "8948805035", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 10, "name": "Anjul Saxena", "mohVill": "Feelnagar", "city": "Katra", "mobile": "8400404334", "religion": "Hindu", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 11, "name": "Arshad Ali", "mohVill": "Jalalpur", "city": "Khudaganj", "mobile": "9808108684", "religion": "Muslim", "inviteType": "With Family", "units": 3, "status": "Pending"},
+      {"id": 12, "name": "Arwaz Khan", "mohVill": "Gauhani", "city": "Katra", "mobile": "7668126760", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 13, "name": "Asad Electronic", "mohVill": "Nadirshah", "city": "Katra", "mobile": "8960933159", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 14, "name": "Asharf Bhai", "mohVill": "Islamnagar", "city": "Katra", "mobile": "7275574487", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 15, "name": "Asif Master", "mohVill": "Islamnagar", "city": "Katra", "mobile": "7827453872", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 16, "name": "Asim Navi", "mohVill": "Kasrak", "city": "Katra", "mobile": "6387948085", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 17, "name": "Ayan Nursing", "mohVill": "Nadirshah", "city": "Katra", "mobile": "8429621915", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 18, "name": "Ayush Kumar", "mohVill": "Bazar", "city": "Katra", "mobile": "7905721769", "religion": "Hindu", "inviteType": "With Family", "units": 3, "status": "Pending"},
+      {"id": 19, "name": "Azam Ansari", "mohVill": "Islamnagar", "city": "Katra", "mobile": "6386192594", "religion": "Muslim", "inviteType": "With Family", "units": 3, "status": "Pending"},
+      {"id": 20, "name": "Bushra", "mohVill": "Muglan", "city": "Katra", "mobile": "9129529431", "religion": "Muslim", "inviteType": "With Family", "units": 3, "status": "Pending"},
+      {"id": 21, "name": "Dharmendra", "mohVill": "Bhauna", "city": "Katra", "mobile": "9369188905", "religion": "Hindu", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 22, "name": "Dr. Sarvesh", "mohVill": "Jan Sewa Hospital", "city": "Katra", "mobile": "8840434892", "religion": "Hindu", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 23, "name": "Dr. Manzoor", "mohVill": "Jan Sewa Hospital", "city": "Katra", "mobile": "", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 24, "name": "Faheem Salmani", "mohVill": "Kabilpur", "city": "Madnapur", "mobile": "9519184262", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 25, "name": "Faizan", "mohVill": "Kasrak", "city": "Katra", "mobile": "8787049722", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 26, "name": "Fardeen Fareedi", "mohVill": "Tilhar", "city": "Tilhar", "mobile": "8090678452", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 27, "name": "Farhan Khan", "mohVill": "Pihani", "city": "Hardoi", "mobile": "8081777535", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 28, "name": "Furkan Salmani", "mohVill": "Nadirshah", "city": "Katra", "mobile": "7236919529", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 29, "name": "Priyansh Gautam", "mohVill": "Bansghan", "city": "Katra", "mobile": "6393483611", "religion": "Hindu", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 30, "name": "Gitin Yadav", "mohVill": "Kabilpur", "city": "Madnapur", "mobile": "7651981477", "religion": "Hindu", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 31, "name": "Gopal Press", "mohVill": "Islamnagar", "city": "Katra", "mobile": "6388535993", "religion": "Hindu", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 32, "name": "Gufran Friend", "mohVill": "Kayasthan", "city": "Katra", "mobile": "7318487948", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 33, "name": "Hassan", "mohVill": "Islamnagar", "city": "Katra", "mobile": "9519596986", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 34, "name": "Kazim Sound", "mohVill": "Tilhar", "city": "Tilhar", "mobile": "8604563582", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 35, "name": "Khalid Frind", "mohVill": "Bangshan", "city": "Katra", "mobile": "9044681022", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 36, "name": "Mahvish Staff", "mohVill": "Jan Sewa Hospital", "city": "Katra", "mobile": "7394846400", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 37, "name": "Dr. Mahvish Moin", "mohVill": "Jan Sewa Hospital", "city": "Katra", "mobile": "9115209210", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 38, "name": "Ahtisham Khan", "mohVill": "Pihani", "city": "Hardoi", "mobile": "8112418705", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 39, "name": "Nisha Recption", "mohVill": "Jan Sewa Hospital", "city": "Katra", "mobile": "8127391131", "religion": "Hindu", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 40, "name": "Pappu Chacha", "mohVill": "Jan Sewa Hospital", "city": "Katra", "mobile": "9793070936", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 41, "name": "Pawan Medical", "mohVill": "Jan Sewa Hospital", "city": "Katra", "mobile": "9536094924", "religion": "Hindu", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 42, "name": "Priya Nursing", "mohVill": "Jan Sewa Hospital", "city": "Katra", "mobile": "9170800773", "religion": "Hindu", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 43, "name": "Ravi Saxena", "mohVill": "Atishwajan", "city": "Katra", "mobile": "8960683756", "religion": "Hindu", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 44, "name": "Rizwan", "mohVill": "Kasrak", "city": "Katra", "mobile": "7317302995", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 45, "name": "Rohit", "mohVill": "Barkhera Haveli", "city": "Katra", "mobile": "7897458597", "religion": "Muslim", "inviteType": "02-03", "units": 1, "status": "Pending"},
+      {"id": 46, "name": "Sageer Khan (MD Sir)", "mohVill": "Jan Sewa Hospital", "city": "Katra", "mobile": "9455103000", "religion": "Muslim", "inviteType": "With Family", "units": 3, "status": "Pending"},
+      {"id": 47, "name": "Seva Ram", "mohVill": "Kasrak", "city": "Katra", "mobile": "8052112018", "religion": "Hindu", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 48, "name": "Dr. Shameem", "mohVill": "Jan Sewa Hospital", "city": "Katra", "mobile": "9719301063", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 49, "name": "Shanu Bhai", "mohVill": "Tilhar", "city": "Tilhar", "mobile": "6393459213", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 50, "name": "Shivam Maurya", "mohVill": "Kayasthan", "city": "Katra", "mobile": "7310048656", "religion": "Hindu", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 51, "name": "Taj Guddu", "mohVill": "Kasrak", "city": "Katra", "mobile": "9129780675", "religion": "Muslim", "inviteType": "With Family", "units": 3, "status": "Pending"},
+      {"id": 52, "name": "Vivek Diwakar", "mohVill": "Saray", "city": "Katra", "mobile": "8318770992", "religion": "Hindu", "inviteType": "Single", "units": 1, "status": "Pending"},
+      {"id": 53, "name": "Zafar Lab", "mohVill": "Jan Sewa Hospital", "city": "Katra", "mobile": "8400591915", "religion": "Muslim", "inviteType": "Single", "units": 1, "status": "Pending"}
+    ];
+
+    let guests = [];
+    let currentViewTab = 'Pending';
+    let selectedIds = new Set();
+    let activeWaGuest = null;
+    let selectedTemplateType = 'only_walima';
+    let parsedBulkList = [];
+    let initialized = false;
+    let syncTimer = null;
+
+    function getDefaultUnits(inviteType) {
+      return (inviteType || '').toLowerCase().includes('family') ? 3 : 1;
+    }
+
+    function normalizeGuestUnits(list) {
+      let changed = false;
+      list.forEach(g => {
+        if (!g) return;
+        const parsed = parseInt(g.units, 10);
+        if (isNaN(parsed) || parsed < 1) {
+          g.units = getDefaultUnits(g.inviteType);
+          changed = true;
+        }
+      });
+      return changed;
+    }
+
+    function checkAuth() {
+      if (sessionStorage.getItem(AUTH_SESSION_KEY) === 'true') {
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('appContent').style.display = 'block';
+        init();
+      } else {
+        document.getElementById('loginScreen').style.display = 'flex';
+        document.getElementById('appContent').style.display = 'none';
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('loginUser').value.trim();
+      const pass = document.getElementById('loginPass').value.trim();
+      if (user === AUTH_USER && pass === AUTH_PASS) {
+        document.getElementById('loginError').style.display = 'none';
+        sessionStorage.setItem(AUTH_SESSION_KEY, 'true');
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('appContent').style.display = 'block';
+        init();
+      } else {
+        document.getElementById('loginError').style.display = 'block';
+      }
+    }
+
+    function logoutUser() {
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      if (syncTimer) clearInterval(syncTimer);
+      document.getElementById('loginUser').value = '';
+      document.getElementById('loginPass').value = '';
+      document.getElementById('appContent').style.display = 'none';
+      document.getElementById('loginScreen').style.display = 'flex';
+    }
+
+    function updateSyncBadge(text, isOnline) {
+      const el = document.getElementById('syncStatus');
+      if (!el) return;
+      el.textContent = text;
+      el.classList.toggle('offline', !isOnline);
+    }
+
+    async function syncFromCloud() {
+      try {
+        const res = await fetch(FIREBASE_DB_URL + '?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const val = await res.json();
+
+        if (val && Array.isArray(val)) {
+          guests = val.filter(Boolean);
+          const changed = normalizeGuestUnits(guests);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(guests));
+          if (changed) await pushToCloud();
+        } else if (val && typeof val === 'object') {
+          guests = Object.values(val).filter(Boolean);
+          const changed = normalizeGuestUnits(guests);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(guests));
+          if (changed) await pushToCloud();
+        } else {
+          // Database khali hai to initial guests save kar do
+          await pushToCloud();
+        }
+        updateSyncBadge('🟢 Cloud Synced', true);
+        populateCityFilter();
+        renderViews();
+      } catch (err) {
+        console.error('Firebase load error:', err);
+        updateSyncBadge('⚠️ Cloud Error (Check Rules/Net)', false);
+      }
+    }
+
+    async function pushToCloud() {
+      try {
+        const res = await fetch(FIREBASE_DB_URL, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(guests)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        updateSyncBadge('🟢 Cloud Synced', true);
+      } catch (err) {
+        console.error('Firebase save error:', err);
+        updateSyncBadge('⚠️ Sync Failed (Saved Local)', false);
+      }
+    }
+
+    function init() {
+      if (initialized) return;
+      initialized = true;
+
+      const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('moheet_amreen_wedding_guests_v4');
+      if (saved) {
+        try { guests = JSON.parse(saved); } catch (e) { guests = [...INITIAL_GUESTS]; }
+      } else {
+        guests = [...INITIAL_GUESTS];
+      }
+      normalizeGuestUnits(guests);
+      populateCityFilter();
+      renderViews();
+
+      // Turant cloud se sync karein aur har 15 second mein dusre mobile ke updates fetch karein
+      syncFromCloud();
+      syncTimer = setInterval(syncFromCloud, 15000);
+    }
+
+    function saveToStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(guests));
+      pushToCloud();
+    }
+
+    function switchViewTab(tabName) {
+      currentViewTab = tabName;
+      selectedIds.clear();
+      document.getElementById('tabViewPending').className = 'view-tab-btn' + (tabName === 'Pending' ? ' active-pending' : '');
+      document.getElementById('tabViewInvited').className = 'view-tab-btn' + (tabName === 'Invited' ? ' active-invited' : '');
+      renderViews();
+    }
+
+    function populateCityFilter() {
+      const citySelect = document.getElementById('cityFilter');
+      const currentVal = citySelect.value;
+      const cities = [...new Set(guests.map(g => g.city).filter(Boolean))].sort();
+      citySelect.innerHTML = '<option value="ALL">City: All</option>';
+      cities.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        citySelect.appendChild(opt);
+      });
+      if (cities.includes(currentVal)) citySelect.value = currentVal;
+    }
+
+    function updateStats() {
+      const total = guests.length;
+      const invitedList = guests.filter(g => g.status === 'Invited');
+      const pendingList = guests.filter(g => g.status !== 'Invited');
+      const invited = invitedList.length;
+      const pending = pendingList.length;
+      const family = guests.filter(g => (g.inviteType || '').toLowerCase().includes('family')).length;
+
+      const totalUnits = guests.reduce((sum, g) => sum + (parseInt(g.units, 10) || getDefaultUnits(g.inviteType)), 0);
+      const invitedUnits = invitedList.reduce((sum, g) => sum + (parseInt(g.units, 10) || getDefaultUnits(g.inviteType)), 0);
+      const pendingUnits = pendingList.reduce((sum, g) => sum + (parseInt(g.units, 10) || getDefaultUnits(g.inviteType)), 0);
+
+      const pct = total > 0 ? Math.round((invited / total) * 100) : 0;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statTotalUnits').textContent = `Total Members: ${totalUnits}`;
+      document.getElementById('statInvited').textContent = invited;
+      document.getElementById('statInvitedUnits').textContent = `Members: ${invitedUnits}`;
+      document.getElementById('statPending').textContent = pending;
+      document.getElementById('statPendingUnits').textContent = `Members: ${pendingUnits}`;
+      document.getElementById('statFamily').textContent = family;
+
+      document.getElementById('tabCountPending').textContent = pending;
+      document.getElementById('tabCountInvited').textContent = invited;
+      document.getElementById('progressText').textContent = `${pct}% Invited (${invited} / ${total} • ${invitedUnits}/${totalUnits} members)`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+    }
+
+    function updateGuestUnits(id, value) {
+      const g = guests.find(item => item.id === id);
+      if (!g) return;
+      const num = Math.max(1, Math.min(50, parseInt(value, 10) || getDefaultUnits(g.inviteType)));
+      g.units = num;
+      saveToStorage();
+      updateStats();
+    }
+
+    function getFilteredGuests() {
+      const search = document.getElementById('searchInput').value.toLowerCase().trim();
+      const relF = document.getElementById('religionFilter').value;
+      const cityF = document.getElementById('cityFilter').value;
+
+      return guests.filter(g => {
+        const matchTab = g.status === currentViewTab;
+        const matchSearch = !search ||
+          (g.name || '').toLowerCase().includes(search) ||
+          (g.mohVill || '').toLowerCase().includes(search) ||
+          (g.city || '').toLowerCase().includes(search) ||
+          (g.mobile || '').includes(search);
+        const matchRel = relF === 'ALL' || (g.religion || '').toLowerCase() === relF.toLowerCase();
+        const matchCity = cityF === 'ALL' || g.city === cityF;
+        return matchTab && matchSearch && matchRel && matchCity;
+      });
+    }
+
+    function updateSelectionBar(filtered) {
+      const bar = document.getElementById('selectionBar');
+      const countText = document.getElementById('selectedCountText');
+      const selectAllChk = document.getElementById('selectAllChk');
+      const batchMarkBtn = document.getElementById('batchMarkBtn');
+      const batchResetBtn = document.getElementById('batchResetBtn');
+
+      countText.textContent = selectedIds.size;
+      bar.classList.toggle('visible', selectedIds.size > 0);
+      batchMarkBtn.style.display = currentViewTab === 'Pending' ? 'inline-flex' : 'none';
+      batchResetBtn.style.display = currentViewTab === 'Invited' ? 'inline-flex' : 'none';
+
+      if (selectAllChk) {
+        selectAllChk.checked = filtered.length > 0 && filtered.every(g => selectedIds.has(g.id));
+      }
+    }
+
+    function toggleSelectGuest(id, checked) {
+      if (checked) selectedIds.add(id);
+      else selectedIds.delete(id);
+      updateSelectionBar(getFilteredGuests());
+    }
+
+    function toggleSelectAll(checked) {
+      const filtered = getFilteredGuests();
+      if (checked) filtered.forEach(g => selectedIds.add(g.id));
+      else filtered.forEach(g => selectedIds.delete(g.id));
+      renderViews();
+    }
+
+    function clearSelection() {
+      selectedIds.clear();
+      renderViews();
+    }
+
+    function markSelectedInvited() {
+      if (selectedIds.size === 0) return;
+      guests.forEach(g => { if (selectedIds.has(g.id)) g.status = 'Invited'; });
+      selectedIds.clear();
+      saveToStorage();
+      renderViews();
+    }
+
+    function resetSelectedToPending() {
+      if (selectedIds.size === 0) return;
+      if (confirm(`Selected ${selectedIds.size} guests ko wapas Pending list mein bhej dein?`)) {
+        guests.forEach(g => { if (selectedIds.has(g.id)) g.status = 'Pending'; });
+        selectedIds.clear();
+        saveToStorage();
+        renderViews();
+      }
+    }
+
+    function renderViews() {
+      updateStats();
+      const filtered = getFilteredGuests();
+      updateSelectionBar(filtered);
+
+      const tbody = document.getElementById('guestTableBody');
+      const mobileContainer = document.getElementById('mobileCardsContainer');
+      const empty = document.getElementById('emptyState');
+
+      tbody.innerHTML = '';
+      mobileContainer.innerHTML = '';
+
+      if (filtered.length === 0) {
+        empty.style.display = 'block';
+        empty.textContent = currentViewTab === 'Pending'
+          ? '🎉 Sabhi guests ko invite kiya ja chuka hai (ya koi Pending guest search se match nahi hua).'
+          : 'Abhi Invited list mein koi guest nahi hai.';
+        return;
+      }
+      empty.style.display = 'none';
+
+      filtered.forEach((g, index) => {
+        const isInvited = g.status === 'Invited';
+        const isChecked = selectedIds.has(g.id);
+        const unitVal = parseInt(g.units, 10) || getDefaultUnits(g.inviteType);
+
+        const relBadge = (g.religion || '').toLowerCase() === 'hindu'
+          ? `<span class="pill pill-hindu">${escapeHtml(g.religion)}</span>`
+          : `<span class="pill pill-muslim">${escapeHtml(g.religion)}</span>`;
+
+        const statusBadge = isInvited
+          ? `<span class="pill pill-invited">✅ Invited</span>`
+          : `<span class="pill pill-pending">⏳ Pending</span>`;
+
+        const toggleBtn = isInvited
+          ? `<button class="btn-sm btn-reset" onclick="resetSingleStatus(${g.id})" title="Reset to Pending">↺ Reset</button>`
+          : `<button class="btn-sm btn-mark-invited" onclick="markInvited(${g.id})" title="Mark as Invited">Mark Invited</button>`;
+
+        // Desktop Row
+        const tr = document.createElement('tr');
+        if (isInvited) tr.className = 'row-invited';
+        tr.innerHTML = `
+          <td><input type="checkbox" class="row-chk" ${isChecked ? 'checked' : ''} onchange="toggleSelectGuest(${g.id}, this.checked)" /></td>
+          <td>${index + 1}</td>
+          <td class="guest-name">${escapeHtml(g.name)}</td>
+          <td>${escapeHtml(g.mohVill)}</td>
+          <td>${escapeHtml(g.city)}</td>
+          <td>${g.mobile ? escapeHtml(g.mobile) : '<span style="color:#94a3b8;">-</span>'}</td>
+          <td>${relBadge}</td>
+          <td><span class="pill pill-type">${escapeHtml(g.inviteType)}</span></td>
+          <td>
+            <input type="number" class="unit-inline-input" min="1" max="50" value="${unitVal}" onchange="updateGuestUnits(${g.id}, this.value)" title="Member Unit" />
+          </td>
+          <td>${statusBadge}</td>
+          <td>
+            <div class="action-btns">
+              ${toggleBtn}
+              <button class="btn-sm btn-wa" onclick="openWaModal(${g.id})">📲 WhatsApp</button>
+              <button class="btn-sm btn-del" onclick="deleteGuest(${g.id})" title="Delete">🗑️</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+
+        // Mobile Card
+        const card = document.createElement('div');
+        card.className = `guest-mobile-card ${isInvited ? 'card-invited' : ''}`;
+        card.innerHTML = `
+          <div class="gmc-top">
+            <div class="gmc-title-wrap">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSelectGuest(${g.id}, this.checked)" />
+              <div>
+                <div class="guest-name">${index + 1}. ${escapeHtml(g.name)}</div>
+                <div class="gmc-sub">📍 ${escapeHtml(g.mohVill)}, ${escapeHtml(g.city)} • 📞 ${g.mobile ? escapeHtml(g.mobile) : 'No Mobile'}</div>
+              </div>
+            </div>
+            ${statusBadge}
+          </div>
+          <div class="gmc-badges">
+            ${relBadge}
+            <span class="pill pill-type">${escapeHtml(g.inviteType)}</span>
+            <span class="unit-inline-wrap">
+              Members:
+              <input type="number" class="unit-inline-input" style="width:46px; padding:2px 4px;" min="1" max="50" value="${unitVal}" onchange="updateGuestUnits(${g.id}, this.value)" />
+            </span>
+          </div>
+          <div class="gmc-actions">
+            ${toggleBtn}
+            <button class="btn-sm btn-wa" onclick="openWaModal(${g.id})">📲 WhatsApp</button>
+            <button class="btn-sm btn-del" onclick="deleteGuest(${g.id})">🗑️</button>
+          </div>
+        `;
+        mobileContainer.appendChild(card);
+      });
+    }
+
+    function markInvited(id) {
+      const g = guests.find(item => item.id === id);
+      if (!g) return;
+      g.status = 'Invited';
+      selectedIds.delete(id);
+      saveToStorage();
+      renderViews();
+    }
+
+    function resetSingleStatus(id) {
+      const g = guests.find(item => item.id === id);
+      if (!g) return;
+      if (confirm(`"${g.name}" ko wapas Pending list mein reset karein?`)) {
+        g.status = 'Pending';
+        selectedIds.delete(id);
+        saveToStorage();
+        renderViews();
+      }
+    }
+
+    function resetAllStatus() {
+      const invitedCount = guests.filter(g => g.status === 'Invited').length;
+      if (invitedCount === 0) { alert('Abhi koi bhi guest Invited mark nahi hai.'); return; }
+      if (confirm(`Kya aap sabhi ${invitedCount} Invited guests ko wapas Pending list mein reset karna chahte hain?`)) {
+        guests.forEach(g => g.status = 'Pending');
+        selectedIds.clear();
+        saveToStorage();
+        switchViewTab('Pending');
+      }
+    }
+
+    function deleteGuest(id) {
+      const g = guests.find(item => item.id === id);
+      if (!g) return;
+      if (confirm(`Kya aap "${g.name}" ko list se hatana chahte hain?`)) {
+        guests = guests.filter(item => item.id !== id);
+        selectedIds.delete(id);
+        saveToStorage();
+        populateCityFilter();
+        renderViews();
+      }
+    }
+
+    /* Modals */
+    function onSingleInviteTypeChange() {
+      const type = document.getElementById('fType').value;
+      document.getElementById('fUnits').value = getDefaultUnits(type);
+    }
+
+    function openAddModal() {
+      document.getElementById('fName').value = '';
+      document.getElementById('fMoh').value = '';
+      document.getElementById('fCity').value = 'Katra';
+      document.getElementById('fMobile').value = '';
+      document.getElementById('fReligion').value = 'Muslim';
+      document.getElementById('fType').value = 'Single';
+      document.getElementById('fUnits').value = '1';
+      document.getElementById('addModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function saveSingleGuest(e) {
+      e.preventDefault();
+      const nextId = guests.length ? Math.max(...guests.map(g => g.id)) + 1 : 1;
+      const inviteType = document.getElementById('fType').value;
+      const units = Math.max(1, parseInt(document.getElementById('fUnits').value, 10) || getDefaultUnits(inviteType));
+      guests.unshift({
+        id: nextId,
+        name: document.getElementById('fName').value.trim(),
+        mohVill: document.getElementById('fMoh').value.trim(),
+        city: document.getElementById('fCity').value.trim(),
+        mobile: document.getElementById('fMobile').value.trim().replace(/\D/g, ''),
+        religion: document.getElementById('fReligion').value,
+        inviteType,
+        units,
+        status: 'Pending'
+      });
+      saveToStorage();
+      populateCityFilter();
+      switchViewTab('Pending');
+      closeModal('addModal');
+    }
+
+    /* Bulk Modal Logic */
+    function openBulkModal() {
+      document.getElementById('bulkPasteInput').value = '';
+      document.getElementById('bulkPreviewWrap').style.display = 'none';
+      parsedBulkList = [];
+      document.getElementById('bulkGridBody').innerHTML = '';
+      addBulkGridRows(5);
+      switchBulkTab('paste');
+      document.getElementById('bulkModal').classList.add('open');
+    }
+
+    function switchBulkTab(tab) {
+      document.getElementById('tabPasteBtn').classList.toggle('active', tab === 'paste');
+      document.getElementById('tabGridBtn').classList.toggle('active', tab === 'grid');
+      document.getElementById('bulkPastePane').style.display = tab === 'paste' ? 'block' : 'none';
+      document.getElementById('bulkGridPane').style.display = tab === 'grid' ? 'block' : 'none';
+    }
+
+    function handleCSVFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        document.getElementById('bulkPasteInput').value = evt.target.result;
+        previewBulkPaste();
+      };
+      reader.readAsText(file);
+    }
+
+    function previewBulkPaste() {
+      const raw = document.getElementById('bulkPasteInput').value.trim();
+      const previewWrap = document.getElementById('bulkPreviewWrap');
+      const previewBody = document.getElementById('bulkPreviewBody');
+      parsedBulkList = [];
+      previewBody.innerHTML = '';
+
+      if (!raw) { previewWrap.style.display = 'none'; return; }
+
+      const lines = raw.split(/\r?\n/).filter(l => l.trim());
+      lines.forEach((line, idx) => {
+        const parts = line.includes('\t') ? line.split('\t') : line.split(',');
+        if (parts.length >= 2) {
+          const name = (parts[0] || '').trim();
+          if (idx === 0 && name.toLowerCase() === 'name') return;
+          if (!name) return;
+          const mohVill = (parts[1] || '-').trim();
+          const city = (parts[2] || 'Katra').trim();
+          const mobile = (parts[3] || '').trim().replace(/\D/g, '');
+          const relRaw = (parts[4] || 'Muslim').trim();
+          const religion = relRaw.toLowerCase().startsWith('h') ? 'Hindu' : 'Muslim';
+          const typeRaw = (parts[5] || 'Single').trim();
+          const inviteType = typeRaw && typeRaw !== '-' ? typeRaw : 'Single';
+          const unitRaw = parseInt((parts[6] || '').trim(), 10);
+          const units = (!isNaN(unitRaw) && unitRaw >= 1) ? unitRaw : getDefaultUnits(inviteType);
+          parsedBulkList.push({ name, mohVill, city, mobile, religion, inviteType, units });
+        }
+      });
+
+      if (parsedBulkList.length > 0) {
+        previewWrap.style.display = 'block';
+        document.getElementById('bulkPreviewCount').textContent = `Ready to add: ${parsedBulkList.length} guests`;
+        parsedBulkList.forEach(item => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${escapeHtml(item.name)}</td><td>${escapeHtml(item.mohVill)}</td><td>${escapeHtml(item.city)}</td><td>${escapeHtml(item.mobile)}</td><td>${escapeHtml(item.religion)}</td><td>${escapeHtml(item.inviteType)}</td><td>${item.units}</td>`;
+          previewBody.appendChild(tr);
+        });
+      } else {
+        previewWrap.style.display = 'none';
+      }
+    }
+
+    function saveBulkPasted() {
+      if (parsedBulkList.length === 0) { alert('Kripya pehle valid guest rows paste karein.'); return; }
+      let nextId = guests.length ? Math.max(...guests.map(g => g.id)) + 1 : 1;
+      parsedBulkList.forEach(item => { guests.unshift({ id: nextId++, ...item, status: 'Pending' }); });
+      saveToStorage();
+      populateCityFilter();
+      switchViewTab('Pending');
+      closeModal('bulkModal');
+    }
+
+    function onGridTypeChange(selectEl) {
+      const tr = selectEl.closest('tr');
+      const unitInput = tr.querySelector('.bg-unit');
+      if (unitInput) unitInput.value = getDefaultUnits(selectEl.value);
+    }
+
+    function addBulkGridRows(count) {
+      const tbody = document.getElementById('bulkGridBody');
+      for (let i = 0; i < count; i++) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><input type="text" class="bg-name" placeholder="Name" /></td>
+          <td><input type="text" class="bg-moh" placeholder="Moh/Vill" /></td>
+          <td><input type="text" class="bg-city" value="Katra" /></td>
+          <td><input type="tel" class="bg-mob" placeholder="Mobile" /></td>
+          <td><select class="bg-rel"><option value="Muslim">Muslim</option><option value="Hindu">Hindu</option></select></td>
+          <td><select class="bg-type" onchange="onGridTypeChange(this)"><option value="Single">Single</option><option value="With Family">With Family</option></select></td>
+          <td><input type="number" class="bg-unit" min="1" max="50" value="1" style="width:58px;" /></td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    function saveBulkGrid() {
+      const rows = document.querySelectorAll('#bulkGridBody tr');
+      let added = 0;
+      let nextId = guests.length ? Math.max(...guests.map(g => g.id)) + 1 : 1;
+      rows.forEach(tr => {
+        const name = tr.querySelector('.bg-name').value.trim();
+        if (!name) return;
+        const mohVill = tr.querySelector('.bg-moh').value.trim() || '-';
+        const city = tr.querySelector('.bg-city').value.trim() || 'Katra';
+        const mobile = tr.querySelector('.bg-mob').value.trim().replace(/\D/g, '');
+        const religion = tr.querySelector('.bg-rel').value;
+        const inviteType = tr.querySelector('.bg-type').value;
+        const units = Math.max(1, parseInt(tr.querySelector('.bg-unit').value, 10) || getDefaultUnits(inviteType));
+        guests.unshift({ id: nextId++, name, mohVill, city, mobile, religion, inviteType, units, status: 'Pending' });
+        added++;
+      });
+      if (added === 0) { alert('Kam se kam ek guest ka naam likhein.'); return; }
+      saveToStorage();
+      populateCityFilter();
+      switchViewTab('Pending');
+      closeModal('bulkModal');
+    }
+
+    /* WhatsApp Modal Logic */
+    function openWaModal(id) {
+      const g = guests.find(item => item.id === id);
+      if (!g) return;
+      activeWaGuest = g;
+      const unitVal = parseInt(g.units, 10) || getDefaultUnits(g.inviteType);
+      document.getElementById('waGuestName').textContent = g.name;
+      document.getElementById('waGuestMeta').textContent = `${g.religion} • ${g.inviteType} • ${unitVal} Member(s)`;
+      const defaultType = (g.religion || '').toLowerCase() === 'hindu' ? 'only_dinner' : 'only_walima';
+      selectWaTemplate(defaultType);
+      document.getElementById('waModal').classList.add('open');
+    }
+
+    function selectWaTemplate(type) {
+      selectedTemplateType = type;
+      document.getElementById('optOnlyDinner').classList.toggle('selected', type === 'only_dinner');
+      document.getElementById('optOnlyWalima').classList.toggle('selected', type === 'only_walima');
+      document.getElementById('optDinnerShadi').classList.toggle('selected', type === 'dinner_shadi');
+      document.getElementById('optShadiWalima').classList.toggle('selected', type === 'shadi_walima');
+      buildWaMessage();
+    }
+
+    function buildWaMessage() {
+      if (!activeWaGuest) return;
+      const g = activeWaGuest;
+      const familyNote = (g.inviteType || '').toLowerCase().includes('family') ? ' (With Family)' : '';
+
+      const dinnerSection =
+        `🍽️ *Dawat-e-Mandya (Dinner)*\n` +
+        `📅 Date: 03 January 2027 | ⏰ 05:30 PM\n` +
+        `📍 Venue: H.K Mini Marriage Hall, Khudaganj Road, Miranpur Katra (SPN)\n` +
+        `🗺️ Map: https://maps.app.goo.gl/f37FfXKT4Kshw8CL6`;
+
+      const shadiSection =
+        `💍 *Nikah & Wedding*\n` +
+        `📅 Date: 04 January 2027 | ⏰ Departure: 12:00 PM\n` +
+        `📍 Venue: Himroli Marriage Palace, Khudaganj\n` +
+        `🗺️ Map: https://maps.app.goo.gl/KhtzgsV5aKBLkyMLA?g_st=ac`;
+
+      const walimaSection =
+        `🕌 *Dawat-e-Walima*\n` +
+        `📅 Date: 05 January 2027 | ⏰ 12:00 PM onwards\n` +
+        `📍 Venue: S.K Marriage Hall, Khudaganj Road, Miranpur Katra, Shahjahanpur\n` +
+        `🗺️ Map: https://maps.app.goo.gl/G2rjJTWyC3vamGJX6`;
+
+      let msg = '';
+      if (selectedTemplateType === 'only_dinner') {
+        msg = `Dear *${g.name}*${familyNote},\n\n` +
+          `Barkati Family cordially invites you to join us for the Dinner celebration in honour of *Moheet Barkati & Amreen (Amirah)*.\n\n` +
+          `${dinnerSection}\n\n` +
+          `Warm regards,\n*Mrs. & Mr. Nanhen Husain, Fareed, Shareef, Haseeb & All Family*`;
+      } else if (selectedTemplateType === 'only_walima') {
+        msg = `Assalamu Alaikum *${g.name}*${familyNote},\n\n` +
+          `We cordially invite you to grace us with your presence at the *Dawat-e-Walima* celebrating *Moheet Barkati & Amreen (Amirah)*.\n\n` +
+          `${walimaSection}\n\n` +
+          `Eager to welcome you,\n*Liyaqat, Zahid, Fareed, Shareef & Haseeb*`;
+      } else if (selectedTemplateType === 'dinner_shadi') {
+        msg = `Dear *${g.name}*${familyNote},\n\n` +
+          `Mrs. & Mr. Nanhen Husain and the Barkati Family cordially invite you to join us for the Dinner and Wedding celebrations of *Moheet Barkati & Amreen (Amirah)*.\n\n` +
+          `${dinnerSection}\n\n` +
+          `${shadiSection}\n\n` +
+          `Warm regards,\n*Fareed, Shareef, Haseeb & All Family*`;
+      } else {
+        msg = `Assalamu Alaikum *${g.name}*${familyNote},\n\n` +
+          `Mrs. & Mr. Nanhen Husain cordially invite you to grace the *Nikah & Wedding* ceremony and *Dawat-e-Walima* of *Moheet Barkati & Amreen (Amirah)*.\n\n` +
+          `${shadiSection}\n\n` +
+          `${walimaSection}\n\n` +
+          `Eager to welcome you,\n*Liyaqat, Zahid, Fareed, Shareef & Haseeb*`;
+      }
+      document.getElementById('waMessageText').value = msg;
+    }
+
+    function sendWhatsAppNow() {
+      if (!activeWaGuest) return;
+      const text = encodeURIComponent(document.getElementById('waMessageText').value);
+      let phone = (activeWaGuest.mobile || '').replace(/\D/g, '');
+      if (phone.length === 10) phone = '91' + phone;
+
+      const waUrl = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
+      activeWaGuest.status = 'Invited';
+      selectedIds.delete(activeWaGuest.id);
+      saveToStorage();
+      renderViews();
+      closeModal('waModal');
+      window.open(waUrl, '_blank');
+    }
+
+    function exportCSV() {
+      const headers = ['Name', 'Moh/Vill', 'City', 'Mobile', 'Religion', 'Invite Type', 'Member Units', 'Status'];
+      const rows = guests.map(g => [
+        `"${(g.name || '').replace(/"/g, '""')}"`,
+        `"${(g.mohVill || '').replace(/"/g, '""')}"`,
+        `"${(g.city || '').replace(/"/g, '""')}"`,
+        `"${g.mobile || ''}"`,
+        `"${g.religion || ''}"`,
+        `"${g.inviteType || ''}"`,
+        `"${parseInt(g.units, 10) || getDefaultUnits(g.inviteType)}"`,
+        `"${g.status || ''}"`
+      ]);
+      const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Moheet_Amreen_Invitation_Status.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    checkAuth();
+  </script>
+</body>
+</html>
