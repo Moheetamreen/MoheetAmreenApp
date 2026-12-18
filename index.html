@@ -30,6 +30,30 @@
       padding-bottom: 64px;
     }
 
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      z-index: 10002;
+      opacity: 0;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      border: 1px solid var(--gold);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     /* Login Overlay Screen */
     .login-overlay {
       position: fixed;
@@ -52,17 +76,9 @@
       text-align: center;
     }
     .login-monogram {
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 12px;
-      border-radius: 50%;
-      background: var(--navy);
-      border: 2px solid var(--gold);
-      color: #fff0b7;
-      font-weight: 700;
-      font-size: 19px;
-      display: grid;
-      place-items: center;
+      width: 58px; height: 58px; margin: 0 auto 12px; border-radius: 50%;
+      background: var(--navy); border: 2px solid var(--gold); color: #fff0b7;
+      font-weight: 700; font-size: 19px; display: grid; place-items: center;
     }
     .login-card h2 { color: var(--navy); font-size: 20px; margin-bottom: 4px; }
     .login-card p { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
@@ -104,17 +120,15 @@
       padding: 2px 9px; border-radius: 999px; font-weight: 600; font-size: 11.5px;
       background: rgba(22, 163, 74, 0.28); border: 1px solid #4ade80; color: #dcfce7;
     }
-    .sync-badge.offline {
-      background: rgba(217, 119, 6, 0.35); border-color: #fbbf24; color: #fef3c7;
-    }
+    .sync-badge.offline { background: rgba(217, 119, 6, 0.35); border-color: #fbbf24; color: #fef3c7; }
 
     .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
     @media (min-width: 768px) { .hero-actions { width: auto; } }
     .btn {
-      border: none; border-radius: 8px; padding: 10px 14px; font-size: 13px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px;
+      border: none; border-radius: 8px; padding: 10px 12px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 38px;
     }
-    @media (max-width: 767px) { .hero-actions .btn { flex: 1 1 calc(50% - 4px); } }
+    @media (max-width: 767px) { .hero-actions .btn { flex: 1 1 calc(33.33% - 6px); font-size: 12px; padding: 8px 6px; } }
     .btn-gold { background: linear-gradient(135deg, #e7c66b, #d4af37); color: #06285b; }
     .btn-outline-light { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.32); }
     .btn-danger-light { background: rgba(239, 68, 68, 0.22); color: #fecaca; border: 1px solid rgba(252, 165, 165, 0.45); }
@@ -138,21 +152,17 @@
     .stat-family .stat-val { color: var(--blue-light); }
 
     /* Progress Bar */
-    .progress-wrap {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px 16px; margin-top: 12px;
-    }
+    .progress-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-top: 12px; }
     .progress-header { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
     .progress-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--green)); width: 0%; transition: width 0.3s ease; }
 
-    /* Separate View Tabs (Pending vs Invited) */
+    /* Separate View Tabs */
     .view-tabs { display: flex; gap: 10px; margin-top: 16px; }
     .view-tab-btn {
       flex: 1; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--border);
       background: var(--card); color: #475569; font-size: 14px; font-weight: 700;
       cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
-      transition: all 0.15s ease;
     }
     .view-tab-btn .tab-count { padding: 2px 9px; border-radius: 999px; font-size: 12px; background: #e2e8f0; color: #334155; }
     .view-tab-btn.active-pending { background: #fffbeb; border-color: var(--amber); color: #92400e; }
@@ -175,7 +185,7 @@
       border-radius: 8px; font-size: 13px; background: #fff; color: var(--text);
     }
 
-    /* Selection Batch Action Bar */
+    /* Selection Bar */
     .selection-bar {
       display: none; background: #eff6ff; border: 1.5px solid var(--blue); border-radius: 12px;
       padding: 10px 14px; margin-top: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
@@ -205,10 +215,7 @@
     .gmc-title-wrap input[type="checkbox"] { width: 19px; height: 19px; margin-top: 2px; accent-color: var(--blue); }
     .gmc-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
     .gmc-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
-    .gmc-actions {
-      display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px;
-      margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e2e8f0;
-    }
+    .gmc-actions { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e2e8f0; }
     .gmc-actions .btn-sm { justify-content: center; padding: 8px 10px; font-size: 13px; }
 
     .guest-name { font-weight: 700; color: var(--navy); font-size: 14.5px; }
@@ -218,7 +225,6 @@
     .pill-muslim { background: #e0f2fe; color: #0369a1; }
     .pill-hindu { background: #ffedd5; color: #c2410c; }
     .pill-type { background: #f1f5f9; color: #475569; }
-
     .unit-inline-input {
       width: 56px; padding: 4px 6px; border: 1px solid #cbd5e1; border-radius: 6px;
       font-size: 13px; font-weight: 700; text-align: center; color: var(--navy); background: #fff;
@@ -258,10 +264,22 @@
 
     .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group { margin-bottom: 10px; }
     .form-group label { display: block; font-size: 12.5px; font-weight: 600; color: #334155; margin-bottom: 5px; }
     .form-group input, .form-group select, .form-group textarea {
       width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit;
     }
+
+    .export-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+    .export-option-btn {
+      width: 100%; padding: 14px 16px; border: 1.5px solid var(--border); border-radius: 12px;
+      background: #f8fafc; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px;
+      transition: all 0.15s ease;
+    }
+    .export-option-btn:hover { border-color: var(--blue); background: #eff6ff; }
+    .export-icon { font-size: 26px; }
+    .export-option-btn h4 { font-size: 14px; color: var(--navy); margin-bottom: 2px; }
+    .export-option-btn p { font-size: 12px; color: var(--muted); }
 
     .tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; }
     .tab-btn {
@@ -281,9 +299,18 @@
     .wa-opt-card h4 { font-size: 13px; color: var(--navy); margin-bottom: 2px; }
     .wa-opt-card p { font-size: 11px; color: var(--muted); }
     .empty-state { text-align: center; padding: 36px 18px; color: var(--muted); }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .hero-actions, .view-tabs, .controls-card, .selection-bar, .action-btns, .gmc-actions, .modal-backdrop, .toast, .progress-wrap { display: none !important; }
+      .desktop-table { display: block !important; }
+      .mobile-cards { display: none !important; }
+    }
   </style>
 </head>
 <body>
+
+  <div class="toast" id="toastBox"></div>
 
   <!-- Login Screen -->
   <div class="login-overlay" id="loginScreen">
@@ -291,7 +318,7 @@
       <div class="login-monogram">M&amp;A</div>
       <h2>Moheet Weds Amreen</h2>
       <p>Wedding Invitation Tracker — Kripya Login Karein</p>
-      <form onsubmit="handleLogin(event)">
+      <form onsubmit="return handleLogin(event);">
         <div class="login-field">
           <label for="loginUser">User ID</label>
           <input type="text" id="loginUser" required placeholder="User ID dalein" autocomplete="username" />
@@ -325,8 +352,9 @@
           <div class="hero-actions">
             <button class="btn btn-gold" onclick="openAddModal()">+ Add Guest</button>
             <button class="btn btn-outline-light" onclick="openBulkModal()">📥 Bulk Add</button>
-            <button class="btn btn-outline-light" onclick="syncFromCloud()">🔄 Refresh</button>
-            <button class="btn btn-outline-light" onclick="exportCSV()">⬇️ Export CSV</button>
+            <button class="btn btn-outline-light" onclick="manualRefresh()">🔄 Refresh</button>
+            <button class="btn btn-outline-light" onclick="openExportModal()">📤 Export</button>
+            <button class="btn btn-outline-light" onclick="openChangeAuthModal()">🔑 ID/Pass</button>
             <button class="btn btn-danger-light" onclick="resetAllStatus()">↺ Reset All</button>
             <button class="btn btn-outline-light" onclick="logoutUser()">🚪 Logout</button>
           </div>
@@ -411,9 +439,7 @@
 
       <!-- Selected Guests Batch Action Bar -->
       <section class="selection-bar" id="selectionBar">
-        <div class="selection-info">
-          ☑️ <span id="selectedCountText">0</span> guests selected
-        </div>
+        <div class="selection-info">☑️ <span id="selectedCountText">0</span> guests selected</div>
         <div class="selection-actions">
           <button type="button" class="btn btn-sm btn-mark-invited" id="batchMarkBtn" onclick="markSelectedInvited()">✅ Mark Selected Invited</button>
           <button type="button" class="btn btn-sm btn-warning-soft" id="batchResetBtn" onclick="resetSelectedToPending()">↺ Reset Selected to Pending</button>
@@ -427,7 +453,7 @@
           <table>
             <thead>
               <tr>
-                <th style="width:36px;"><input type="checkbox" id="selectAllChk" class="row-chk" onchange="toggleSelectAll(this.checked)" title="Select All Visible" /></th>
+                <th style="width:36px;"><input type="checkbox" id="selectAllChk" class="row-chk" onchange="toggleSelectAll(this.checked)" /></th>
                 <th>#</th>
                 <th>Name</th>
                 <th>Moh / Vill</th>
@@ -443,9 +469,7 @@
             <tbody id="guestTableBody"></tbody>
           </table>
         </div>
-
         <div class="mobile-cards" id="mobileCardsContainer"></div>
-
         <div id="emptyState" class="empty-state" style="display:none;"></div>
       </section>
     </main>
@@ -516,20 +540,17 @@
             <button type="button" class="tab-btn active" id="tabPasteBtn" onclick="switchBulkTab('paste')">1. Excel Paste / CSV</button>
             <button type="button" class="tab-btn" id="tabGridBtn" onclick="switchBulkTab('grid')">2. Multi-Row Grid</button>
           </div>
-
           <div id="bulkPastePane">
             <p style="font-size:12.5px; color:#475569; margin-bottom:8px;">
-              Format: <b>Name | Moh/Vill | City | Mobile | Religion | Invite Type | Member Unit (Optional)</b> — With Family ka default 3 aur Single ka 1 rahega:
+              Format: <b>Name | Moh/Vill | City | Mobile | Religion | Invite Type | Member Unit (Optional)</b>
             </p>
             <input type="file" accept=".csv,.txt" onchange="handleCSVFile(event)" style="margin-bottom:10px; font-size:13px;" />
-            <textarea id="bulkPasteInput" rows="5" placeholder="Ramesh Kumar	Bazar	Katra	9876543210	Hindu	With Family	3&#10;Imran Khan	Islamnagar	Katra	9123456789	Muslim	Single	1" oninput="previewBulkPaste()"></textarea>
+            <textarea id="bulkPasteInput" rows="5" placeholder="Ramesh Kumar	Bazar	Katra	9876543210	Hindu	With Family	3" oninput="previewBulkPaste()"></textarea>
             <div id="bulkPreviewWrap" style="margin-top:10px; display:none;">
               <div style="font-size:12.5px; font-weight:700; color:var(--navy); margin-bottom:4px;" id="bulkPreviewCount"></div>
               <div style="max-height:150px; overflow:auto; border:1px solid #e2e8f0; border-radius:8px;">
                 <table class="bulk-grid-table">
-                  <thead>
-                    <tr><th>Name</th><th>Moh/Vill</th><th>City</th><th>Mobile</th><th>Religion</th><th>Type</th><th>Unit</th></tr>
-                  </thead>
+                  <thead><tr><th>Name</th><th>Moh/Vill</th><th>City</th><th>Mobile</th><th>Religion</th><th>Type</th><th>Unit</th></tr></thead>
                   <tbody id="bulkPreviewBody"></tbody>
                 </table>
               </div>
@@ -538,15 +559,10 @@
               <button type="button" class="btn btn-primary" onclick="saveBulkPasted()">Add Parsed Guests</button>
             </div>
           </div>
-
           <div id="bulkGridPane" style="display:none;">
             <div style="overflow-x:auto;">
               <table class="bulk-grid-table">
-                <thead>
-                  <tr>
-                    <th>Name *</th><th>Moh/Vill *</th><th>City *</th><th>Mobile</th><th>Religion</th><th>Invite Type</th><th>Unit</th>
-                  </tr>
-                </thead>
+                <thead><tr><th>Name *</th><th>Moh/Vill *</th><th>City *</th><th>Mobile</th><th>Religion</th><th>Invite Type</th><th>Unit</th></tr></thead>
                 <tbody id="bulkGridBody"></tbody>
               </table>
             </div>
@@ -559,7 +575,90 @@
       </div>
     </div>
 
-    <!-- Modal 3: WhatsApp Invitation Selector -->
+    <!-- Modal 3: Export (PDF / Excel / Mobile Notes) -->
+    <div class="modal-backdrop" id="exportModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>📤 Export Guest List</h3>
+          <button class="close-btn" onclick="closeModal('exportModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Kaun si list export karni hai?</label>
+            <select id="exportScope">
+              <option value="ALL">All Guests (Pending + Invited)</option>
+              <option value="Pending">Only Pending Guests</option>
+              <option value="Invited">Only Invited Guests</option>
+            </select>
+          </div>
+          <div class="export-grid">
+            <button type="button" class="export-option-btn" onclick="exportAsPDF()">
+              <span class="export-icon">📄</span>
+              <div>
+                <h4>PDF / Print Report</h4>
+                <p>Save as PDF ya seedha print karne ke liye</p>
+              </div>
+            </button>
+            <button type="button" class="export-option-btn" onclick="exportAsExcelCSV()">
+              <span class="export-icon">📊</span>
+              <div>
+                <h4>Excel (CSV) Format</h4>
+                <p>Download ya Share sheet se Excel/Sheets mein bhejein</p>
+              </div>
+            </button>
+            <button type="button" class="export-option-btn" onclick="exportToMobileNotes()">
+              <span class="export-icon">📝</span>
+              <div>
+                <h4>Mobile Notes / Share Text</h4>
+                <p>Copy karke ya Share sheet se Notes/WhatsApp mein save karein</p>
+              </div>
+            </button>
+          </div>
+          <div id="notesPreviewWrap" style="display:none; margin-top:12px;">
+            <label style="font-size:12px; font-weight:700; color:var(--navy);">Copied Text Preview:</label>
+            <textarea id="notesPreviewText" rows="6" readonly style="width:100%; margin-top:4px; padding:8px; border:1px solid #cbd5e1; border-radius:8px; font-size:12px;"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('exportModal')">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 4: Change User ID & Password -->
+    <div class="modal-backdrop" id="authModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>🔑 Reset / Change ID &amp; Password</h3>
+          <button class="close-btn" onclick="closeModal('authModal')">&times;</button>
+        </div>
+        <form onsubmit="saveNewAuth(event)">
+          <div class="modal-body">
+            <div class="form-group">
+              <label>Current User ID</label>
+              <input type="text" id="curAuthUser" readonly style="background:#f1f5f9;" />
+            </div>
+            <div class="form-group">
+              <label>Naya User ID *</label>
+              <input type="text" id="newAuthUser" required placeholder="Naya User ID likhein" />
+            </div>
+            <div class="form-group">
+              <label>Naya Password *</label>
+              <input type="password" id="newAuthPass" required placeholder="Naya Password likhein" />
+            </div>
+            <p style="font-size:12px; color:var(--muted);">
+              Yeh naya ID/Password Firebase Cloud par save hoga aur sabhi mobiles par laagu ho jayega.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeModal('authModal')">Cancel</button>
+            <button type="submit" class="btn btn-primary">Update ID &amp; Password</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal 5: WhatsApp Invitation Selector -->
     <div class="modal-backdrop" id="waModal">
       <div class="modal">
         <div class="modal-header">
@@ -570,7 +669,6 @@
           <div style="margin-bottom:12px; font-size:14px;">
             Guest: <strong id="waGuestName" style="color:var(--navy);"></strong> (<span id="waGuestMeta"></span>)
           </div>
-
           <div class="wa-options-4">
             <div class="wa-opt-card" id="optOnlyDinner" onclick="selectWaTemplate('only_dinner')">
               <h4>1. Khali Dinner (03 Jan)</h4>
@@ -589,7 +687,6 @@
               <p>Nikah/Wedding aur Dawat-e-Walima ka message</p>
             </div>
           </div>
-
           <div class="form-group">
             <label>Message Preview (Editable):</label>
             <textarea id="waMessageText" rows="9" style="font-size:13px; line-height:1.45;"></textarea>
@@ -605,15 +702,42 @@
     </div>
   </div>
 
-  <script>
-    // =================================================================
-    // ONLY YOUR FIREBASE REALTIME DATABASE LINK (REST API - No SDK Conflict)
-    // =================================================================
-    const FIREBASE_DB_URL = 'https://shadi-invitation-default-rtdb.asia-southeast1.firebasedatabase.app/moheet_amreen_guests.json';
+  <!-- App Update Notification Modal (SINGLE) -->
+  <div class="modal-backdrop" id="updateModal" style="z-index:10001;">
+    <div class="modal" style="max-width:380px; text-align:center;">
+      <div class="modal-header" style="justify-content:center;">
+        <h3>🚀 Naya App Update Available!</h3>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:14px; color:#334155; margin-bottom:10px;">
+          Aapke app ka naya version (<strong id="latestVerText">v2</strong>) aa gaya hai.
+        </p>
+        <p style="font-size:12.5px; color:#64748b; margin-bottom:16px;">
+          Download karke install karein — purana app apne aap update (replace) ho jayega.
+        </p>
+        <a id="downloadApkLink" href="#" target="_blank" class="btn btn-primary" style="width:100%; text-decoration:none; margin-bottom:8px;">
+          ⬇️ Download &amp; Update Now
+        </a>
+        <button type="button" class="btn btn-secondary" style="width:100%;" onclick="closeModal('updateModal')">
+          Baad Mein (Later)
+        </button>
+      </div>
+    </div>
+  </div>
 
-    const AUTH_USER = 'MoheetAmreen';
-    const AUTH_PASS = '04012027';
+  <script>
+    const FIREBASE_BASE_URL = 'https://shadi-invitation-default-rtdb.asia-southeast1.firebasedatabase.app';
+    const FIREBASE_DB_URL = FIREBASE_BASE_URL + '/moheet_amreen_guests.json';
+    const FIREBASE_AUTH_URL = FIREBASE_BASE_URL + '/moheet_amreen_auth.json';
+    const FIREBASE_UPDATE_URL = FIREBASE_BASE_URL + '/moheet_amreen_app_update.json';
+    const CURRENT_APP_VERSION = 1; // Har naye APK build par isko badha dein (e.g. 2, 3...)
+
+    const DEFAULT_USER = 'MA';
+    const DEFAULT_PASS = '3310';
     const AUTH_SESSION_KEY = 'moheet_amreen_auth_logged_in';
+    const AUTH_LOCAL_KEY = 'moheet_amreen_custom_auth';
+
+    let currentAuth = { user: DEFAULT_USER, pass: DEFAULT_PASS };
 
     const STORAGE_KEY = 'moheet_amreen_wedding_guests_v5';
     const INITIAL_GUESTS = [
@@ -680,6 +804,16 @@
     let parsedBulkList = [];
     let initialized = false;
     let syncTimer = null;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove('show'), 2500);
+    }
 
     function getDefaultUnits(inviteType) {
       return (inviteType || '').toLowerCase().includes('family') ? 3 : 1;
@@ -698,7 +832,25 @@
       return changed;
     }
 
+    async function loadAuthFromCloud() {
+      const savedLocal = localStorage.getItem(AUTH_LOCAL_KEY);
+      if (savedLocal) {
+        try { currentAuth = JSON.parse(savedLocal); } catch (e) {}
+      }
+      try {
+        const res = await fetch(FIREBASE_AUTH_URL + '?t=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          const val = await res.json();
+          if (val && val.user && val.pass) {
+            currentAuth = { user: val.user, pass: val.pass };
+            localStorage.setItem(AUTH_LOCAL_KEY, JSON.stringify(currentAuth));
+          }
+        }
+      } catch (e) {}
+    }
+
     function checkAuth() {
+      loadAuthFromCloud();
       if (sessionStorage.getItem(AUTH_SESSION_KEY) === 'true') {
         document.getElementById('loginScreen').style.display = 'none';
         document.getElementById('appContent').style.display = 'block';
@@ -710,18 +862,50 @@
     }
 
     function handleLogin(e) {
-      e.preventDefault();
+      if (e) e.preventDefault();
       const user = document.getElementById('loginUser').value.trim();
       const pass = document.getElementById('loginPass').value.trim();
-      if (user === AUTH_USER && pass === AUTH_PASS) {
-        document.getElementById('loginError').style.display = 'none';
+      const errBox = document.getElementById('loginError');
+
+      if (user === currentAuth.user && pass === currentAuth.pass) {
+        errBox.style.display = 'none';
         sessionStorage.setItem(AUTH_SESSION_KEY, 'true');
         document.getElementById('loginScreen').style.display = 'none';
         document.getElementById('appContent').style.display = 'block';
         init();
       } else {
-        document.getElementById('loginError').style.display = 'block';
+        errBox.style.display = 'block';
       }
+      return false;
+    }
+
+    function openChangeAuthModal() {
+      document.getElementById('curAuthUser').value = currentAuth.user;
+      document.getElementById('newAuthUser').value = currentAuth.user;
+      document.getElementById('newAuthPass').value = '';
+      document.getElementById('authModal').classList.add('open');
+    }
+
+    async function saveNewAuth(e) {
+      e.preventDefault();
+      const newUser = document.getElementById('newAuthUser').value.trim();
+      const newPass = document.getElementById('newAuthPass').value.trim();
+      if (!newUser || !newPass) return;
+
+      currentAuth = { user: newUser, pass: newPass };
+      localStorage.setItem(AUTH_LOCAL_KEY, JSON.stringify(currentAuth));
+
+      try {
+        await fetch(FIREBASE_AUTH_URL, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(currentAuth)
+        });
+        showToast('✅ ID & Password Updated!');
+      } catch (err) {
+        showToast('⚠️ Saved Locally Only');
+      }
+      closeModal('authModal');
     }
 
     function logoutUser() {
@@ -738,6 +922,14 @@
       if (!el) return;
       el.textContent = text;
       el.classList.toggle('offline', !isOnline);
+    }
+
+    async function manualRefresh() {
+      showToast('🔄 Refreshing data...');
+      updateSyncBadge('⏳ Syncing...', false);
+      const ok = await syncFromCloud();
+      if (ok) showToast('✅ Data Refreshed!');
+      else showToast('⚠️ Offline / Check Internet');
     }
 
     async function syncFromCloud() {
@@ -757,15 +949,15 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(guests));
           if (changed) await pushToCloud();
         } else {
-          // Database khali hai to initial guests save kar do
           await pushToCloud();
         }
         updateSyncBadge('🟢 Cloud Synced', true);
         populateCityFilter();
         renderViews();
+        return true;
       } catch (err) {
-        console.error('Firebase load error:', err);
-        updateSyncBadge('⚠️ Cloud Error (Check Rules/Net)', false);
+        updateSyncBadge('⚠️ Cloud Error', false);
+        return false;
       }
     }
 
@@ -779,8 +971,7 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         updateSyncBadge('🟢 Cloud Synced', true);
       } catch (err) {
-        console.error('Firebase save error:', err);
-        updateSyncBadge('⚠️ Sync Failed (Saved Local)', false);
+        updateSyncBadge('⚠️ Sync Failed', false);
       }
     }
 
@@ -798,7 +989,6 @@
       populateCityFilter();
       renderViews();
 
-      // Turant cloud se sync karein aur har 15 second mein dusre mobile ke updates fetch karein
       syncFromCloud();
       syncTimer = setInterval(syncFromCloud, 15000);
     }
@@ -841,7 +1031,6 @@
       const totalUnits = guests.reduce((sum, g) => sum + (parseInt(g.units, 10) || getDefaultUnits(g.inviteType)), 0);
       const invitedUnits = invitedList.reduce((sum, g) => sum + (parseInt(g.units, 10) || getDefaultUnits(g.inviteType)), 0);
       const pendingUnits = pendingList.reduce((sum, g) => sum + (parseInt(g.units, 10) || getDefaultUnits(g.inviteType)), 0);
-
       const pct = total > 0 ? Math.round((invited / total) * 100) : 0;
 
       document.getElementById('statTotal').textContent = total;
@@ -861,8 +1050,7 @@
     function updateGuestUnits(id, value) {
       const g = guests.find(item => item.id === id);
       if (!g) return;
-      const num = Math.max(1, Math.min(50, parseInt(value, 10) || getDefaultUnits(g.inviteType)));
-      g.units = num;
+      g.units = Math.max(1, Math.min(50, parseInt(value, 10) || getDefaultUnits(g.inviteType)));
       saveToStorage();
       updateStats();
     }
@@ -903,8 +1091,7 @@
     }
 
     function toggleSelectGuest(id, checked) {
-      if (checked) selectedIds.add(id);
-      else selectedIds.delete(id);
+      if (checked) selectedIds.add(id); else selectedIds.delete(id);
       updateSelectionBar(getFilteredGuests());
     }
 
@@ -915,10 +1102,7 @@
       renderViews();
     }
 
-    function clearSelection() {
-      selectedIds.clear();
-      renderViews();
-    }
+    function clearSelection() { selectedIds.clear(); renderViews(); }
 
     function markSelectedInvited() {
       if (selectedIds.size === 0) return;
@@ -967,16 +1151,13 @@
         const relBadge = (g.religion || '').toLowerCase() === 'hindu'
           ? `<span class="pill pill-hindu">${escapeHtml(g.religion)}</span>`
           : `<span class="pill pill-muslim">${escapeHtml(g.religion)}</span>`;
-
         const statusBadge = isInvited
           ? `<span class="pill pill-invited">✅ Invited</span>`
           : `<span class="pill pill-pending">⏳ Pending</span>`;
-
         const toggleBtn = isInvited
-          ? `<button class="btn-sm btn-reset" onclick="resetSingleStatus(${g.id})" title="Reset to Pending">↺ Reset</button>`
-          : `<button class="btn-sm btn-mark-invited" onclick="markInvited(${g.id})" title="Mark as Invited">Mark Invited</button>`;
+          ? `<button class="btn-sm btn-reset" onclick="resetSingleStatus(${g.id})">↺ Reset</button>`
+          : `<button class="btn-sm btn-mark-invited" onclick="markInvited(${g.id})">Mark Invited</button>`;
 
-        // Desktop Row
         const tr = document.createElement('tr');
         if (isInvited) tr.className = 'row-invited';
         tr.innerHTML = `
@@ -988,21 +1169,12 @@
           <td>${g.mobile ? escapeHtml(g.mobile) : '<span style="color:#94a3b8;">-</span>'}</td>
           <td>${relBadge}</td>
           <td><span class="pill pill-type">${escapeHtml(g.inviteType)}</span></td>
-          <td>
-            <input type="number" class="unit-inline-input" min="1" max="50" value="${unitVal}" onchange="updateGuestUnits(${g.id}, this.value)" title="Member Unit" />
-          </td>
+          <td><input type="number" class="unit-inline-input" min="1" max="50" value="${unitVal}" onchange="updateGuestUnits(${g.id}, this.value)" /></td>
           <td>${statusBadge}</td>
-          <td>
-            <div class="action-btns">
-              ${toggleBtn}
-              <button class="btn-sm btn-wa" onclick="openWaModal(${g.id})">📲 WhatsApp</button>
-              <button class="btn-sm btn-del" onclick="deleteGuest(${g.id})" title="Delete">🗑️</button>
-            </div>
-          </td>
+          <td><div class="action-btns">${toggleBtn}<button class="btn-sm btn-wa" onclick="openWaModal(${g.id})">📲 WhatsApp</button><button class="btn-sm btn-del" onclick="deleteGuest(${g.id})">🗑️</button></div></td>
         `;
         tbody.appendChild(tr);
 
-        // Mobile Card
         const card = document.createElement('div');
         card.className = `guest-mobile-card ${isInvited ? 'card-invited' : ''}`;
         card.innerHTML = `
@@ -1019,16 +1191,9 @@
           <div class="gmc-badges">
             ${relBadge}
             <span class="pill pill-type">${escapeHtml(g.inviteType)}</span>
-            <span class="unit-inline-wrap">
-              Members:
-              <input type="number" class="unit-inline-input" style="width:46px; padding:2px 4px;" min="1" max="50" value="${unitVal}" onchange="updateGuestUnits(${g.id}, this.value)" />
-            </span>
+            <span class="unit-inline-wrap">Members: <input type="number" class="unit-inline-input" style="width:46px; padding:2px 4px;" min="1" max="50" value="${unitVal}" onchange="updateGuestUnits(${g.id}, this.value)" /></span>
           </div>
-          <div class="gmc-actions">
-            ${toggleBtn}
-            <button class="btn-sm btn-wa" onclick="openWaModal(${g.id})">📲 WhatsApp</button>
-            <button class="btn-sm btn-del" onclick="deleteGuest(${g.id})">🗑️</button>
-          </div>
+          <div class="gmc-actions">${toggleBtn}<button class="btn-sm btn-wa" onclick="openWaModal(${g.id})">📲 WhatsApp</button><button class="btn-sm btn-del" onclick="deleteGuest(${g.id})">🗑️</button></div>
         `;
         mobileContainer.appendChild(card);
       });
@@ -1056,7 +1221,7 @@
 
     function resetAllStatus() {
       const invitedCount = guests.filter(g => g.status === 'Invited').length;
-      if (invitedCount === 0) { alert('Abhi koi bhi guest Invited mark nahi hai.'); return; }
+      if (invitedCount === 0) { showToast('Koi Invited guest nahi hai.'); return; }
       if (confirm(`Kya aap sabhi ${invitedCount} Invited guests ko wapas Pending list mein reset karna chahte hain?`)) {
         guests.forEach(g => g.status = 'Pending');
         selectedIds.clear();
@@ -1079,8 +1244,7 @@
 
     /* Modals */
     function onSingleInviteTypeChange() {
-      const type = document.getElementById('fType').value;
-      document.getElementById('fUnits').value = getDefaultUnits(type);
+      document.getElementById('fUnits').value = getDefaultUnits(document.getElementById('fType').value);
     }
 
     function openAddModal() {
@@ -1094,9 +1258,7 @@
       document.getElementById('addModal').classList.add('open');
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
     function saveSingleGuest(e) {
       e.preventDefault();
@@ -1110,14 +1272,13 @@
         city: document.getElementById('fCity').value.trim(),
         mobile: document.getElementById('fMobile').value.trim().replace(/\D/g, ''),
         religion: document.getElementById('fReligion').value,
-        inviteType,
-        units,
-        status: 'Pending'
+        inviteType, units, status: 'Pending'
       });
       saveToStorage();
       populateCityFilter();
       switchViewTab('Pending');
       closeModal('addModal');
+      showToast('✅ Guest Added!');
     }
 
     /* Bulk Modal Logic */
@@ -1155,7 +1316,6 @@
       const previewBody = document.getElementById('bulkPreviewBody');
       parsedBulkList = [];
       previewBody.innerHTML = '';
-
       if (!raw) { previewWrap.style.display = 'none'; return; }
 
       const lines = raw.split(/\r?\n/).filter(l => l.trim());
@@ -1192,18 +1352,18 @@
     }
 
     function saveBulkPasted() {
-      if (parsedBulkList.length === 0) { alert('Kripya pehle valid guest rows paste karein.'); return; }
+      if (parsedBulkList.length === 0) { showToast('Pehle valid rows paste karein.'); return; }
       let nextId = guests.length ? Math.max(...guests.map(g => g.id)) + 1 : 1;
       parsedBulkList.forEach(item => { guests.unshift({ id: nextId++, ...item, status: 'Pending' }); });
       saveToStorage();
       populateCityFilter();
       switchViewTab('Pending');
       closeModal('bulkModal');
+      showToast(`✅ ${parsedBulkList.length} Guests Added!`);
     }
 
     function onGridTypeChange(selectEl) {
-      const tr = selectEl.closest('tr');
-      const unitInput = tr.querySelector('.bg-unit');
+      const unitInput = selectEl.closest('tr').querySelector('.bg-unit');
       if (unitInput) unitInput.value = getDefaultUnits(selectEl.value);
     }
 
@@ -1240,11 +1400,102 @@
         guests.unshift({ id: nextId++, name, mohVill, city, mobile, religion, inviteType, units, status: 'Pending' });
         added++;
       });
-      if (added === 0) { alert('Kam se kam ek guest ka naam likhein.'); return; }
+      if (added === 0) { showToast('Kam se kam ek guest ka naam likhein.'); return; }
       saveToStorage();
       populateCityFilter();
       switchViewTab('Pending');
       closeModal('bulkModal');
+      showToast(`✅ ${added} Guests Added!`);
+    }
+
+    /* Export Modal Logic */
+    function openExportModal() {
+      document.getElementById('notesPreviewWrap').style.display = 'none';
+      document.getElementById('exportModal').classList.add('open');
+    }
+
+    function getExportGuests() {
+      const scope = document.getElementById('exportScope').value;
+      if (scope === 'Pending') return guests.filter(g => g.status !== 'Invited');
+      if (scope === 'Invited') return guests.filter(g => g.status === 'Invited');
+      return guests;
+    }
+
+    function exportAsPDF() {
+      closeModal('exportModal');
+      setTimeout(() => { window.print(); }, 200);
+    }
+
+    async function exportAsExcelCSV() {
+      const list = getExportGuests();
+      const headers = ['Name', 'Moh/Vill', 'City', 'Mobile', 'Religion', 'Invite Type', 'Member Units', 'Status'];
+      const rows = list.map(g => [
+        `"${(g.name || '').replace(/"/g, '""')}"`,
+        `"${(g.mohVill || '').replace(/"/g, '""')}"`,
+        `"${(g.city || '').replace(/"/g, '""')}"`,
+        `"${g.mobile || ''}"`,
+        `"${g.religion || ''}"`,
+        `"${g.inviteType || ''}"`,
+        `"${parseInt(g.units, 10) || getDefaultUnits(g.inviteType)}"`,
+        `"${g.status || ''}"`
+      ]);
+      const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+
+      if (navigator.share) {
+        try {
+          const file = new File([csvContent], 'Moheet_Amreen_Guest_List.csv', { type: 'text/csv' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: 'Wedding Guest List (Excel CSV)' });
+            showToast('✅ Exported!');
+            return;
+          }
+        } catch (e) {}
+      }
+
+      document.getElementById('notesPreviewText').value = csvContent;
+      document.getElementById('notesPreviewWrap').style.display = 'block';
+      copyTextFallback(csvContent);
+      showToast('📊 CSV Copied & Ready!');
+    }
+
+    async function exportToMobileNotes() {
+      const list = getExportGuests();
+      const scope = document.getElementById('exportScope').value;
+      const totalMembers = list.reduce((s, g) => s + (parseInt(g.units, 10) || getDefaultUnits(g.inviteType)), 0);
+
+      let text = `💍 Moheet Weds Amreen — Guest List (${scope})\n`;
+      text += `Total: ${list.length} Guests | Members: ${totalMembers}\n`;
+      text += `--------------------------------\n`;
+      list.forEach((g, i) => {
+        const u = parseInt(g.units, 10) || getDefaultUnits(g.inviteType);
+        text += `${i + 1}. ${g.name} (${g.inviteType} - ${u}) | ${g.mohVill}, ${g.city} | ${g.mobile || 'No Mob'} [${g.status}]\n`;
+      });
+
+      document.getElementById('notesPreviewText').value = text;
+      document.getElementById('notesPreviewWrap').style.display = 'block';
+      copyTextFallback(text);
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'Moheet Weds Amreen Guest List', text });
+          showToast('📝 Shared to Notes!');
+          return;
+        } catch (e) {}
+      }
+      showToast('📝 List Copied! Paste in Notes');
+    }
+
+    function copyTextFallback(str) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(str).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
     }
 
     /* WhatsApp Modal Logic */
@@ -1255,8 +1506,7 @@
       const unitVal = parseInt(g.units, 10) || getDefaultUnits(g.inviteType);
       document.getElementById('waGuestName').textContent = g.name;
       document.getElementById('waGuestMeta').textContent = `${g.religion} • ${g.inviteType} • ${unitVal} Member(s)`;
-      const defaultType = (g.religion || '').toLowerCase() === 'hindu' ? 'only_dinner' : 'only_walima';
-      selectWaTemplate(defaultType);
+      selectWaTemplate((g.religion || '').toLowerCase() === 'hindu' ? 'only_dinner' : 'only_walima');
       document.getElementById('waModal').classList.add('open');
     }
 
@@ -1273,48 +1523,19 @@
       if (!activeWaGuest) return;
       const g = activeWaGuest;
       const familyNote = (g.inviteType || '').toLowerCase().includes('family') ? ' (With Family)' : '';
-
-      const dinnerSection =
-        `🍽️ *Dawat-e-Mandya (Dinner)*\n` +
-        `📅 Date: 03 January 2027 | ⏰ 05:30 PM\n` +
-        `📍 Venue: H.K Mini Marriage Hall, Khudaganj Road, Miranpur Katra (SPN)\n` +
-        `🗺️ Map: https://maps.app.goo.gl/f37FfXKT4Kshw8CL6`;
-
-      const shadiSection =
-        `💍 *Nikah & Wedding*\n` +
-        `📅 Date: 04 January 2027 | ⏰ Departure: 12:00 PM\n` +
-        `📍 Venue: Himroli Marriage Palace, Khudaganj\n` +
-        `🗺️ Map: https://maps.app.goo.gl/KhtzgsV5aKBLkyMLA?g_st=ac`;
-
-      const walimaSection =
-        `🕌 *Dawat-e-Walima*\n` +
-        `📅 Date: 05 January 2027 | ⏰ 12:00 PM onwards\n` +
-        `📍 Venue: S.K Marriage Hall, Khudaganj Road, Miranpur Katra, Shahjahanpur\n` +
-        `🗺️ Map: https://maps.app.goo.gl/G2rjJTWyC3vamGJX6`;
+      const dinnerSection = `🍽️ *Dawat-e-Mandya (Dinner)*\n📅 Date: 03 January 2027 | ⏰ 05:30 PM\n📍 Venue: H.K Mini Marriage Hall, Khudaganj Road, Miranpur Katra (SPN)\n🗺️ Map: https://maps.app.goo.gl/f37FfXKT4Kshw8CL6`;
+      const shadiSection = `💍 *Nikah & Wedding*\n📅 Date: 04 January 2027 | ⏰ Departure: 12:00 PM\n📍 Venue: Himroli Marriage Palace, Khudaganj\n🗺️ Map: https://maps.app.goo.gl/KhtzgsV5aKBLkyMLA?g_st=ac`;
+      const walimaSection = `🕌 *Dawat-e-Walima*\n📅 Date: 05 January 2027 | ⏰ 12:00 PM onwards\n📍 Venue: S.K Marriage Hall, Khudaganj Road, Miranpur Katra, Shahjahanpur\n🗺️ Map: https://maps.app.goo.gl/G2rjJTWyC3vamGJX6`;
 
       let msg = '';
       if (selectedTemplateType === 'only_dinner') {
-        msg = `Dear *${g.name}*${familyNote},\n\n` +
-          `Barkati Family cordially invites you to join us for the Dinner celebration in honour of *Moheet Barkati & Amreen (Amirah)*.\n\n` +
-          `${dinnerSection}\n\n` +
-          `Warm regards,\n*Mrs. & Mr. Nanhen Husain, Fareed, Shareef, Haseeb & All Family*`;
+        msg = `Dear *${g.name}*${familyNote},\n\nBarkati Family cordially invites you to join us for the Dinner celebration in honour of *Moheet Barkati & Amreen (Amirah)*.\n\n${dinnerSection}\n\nWarm regards,\n*Mrs. & Mr. Nanhen Husain, Fareed, Shareef, Haseeb & All Family*`;
       } else if (selectedTemplateType === 'only_walima') {
-        msg = `Assalamu Alaikum *${g.name}*${familyNote},\n\n` +
-          `We cordially invite you to grace us with your presence at the *Dawat-e-Walima* celebrating *Moheet Barkati & Amreen (Amirah)*.\n\n` +
-          `${walimaSection}\n\n` +
-          `Eager to welcome you,\n*Liyaqat, Zahid, Fareed, Shareef & Haseeb*`;
+        msg = `Assalamu Alaikum *${g.name}*${familyNote},\n\nWe cordially invite you to grace us with your presence at the *Dawat-e-Walima* celebrating *Moheet Barkati & Amreen (Amirah)*.\n\n${walimaSection}\n\nEager to welcome you,\n*Liyaqat, Zahid, Fareed, Shareef & Haseeb*`;
       } else if (selectedTemplateType === 'dinner_shadi') {
-        msg = `Dear *${g.name}*${familyNote},\n\n` +
-          `Mrs. & Mr. Nanhen Husain and the Barkati Family cordially invite you to join us for the Dinner and Wedding celebrations of *Moheet Barkati & Amreen (Amirah)*.\n\n` +
-          `${dinnerSection}\n\n` +
-          `${shadiSection}\n\n` +
-          `Warm regards,\n*Fareed, Shareef, Haseeb & All Family*`;
+        msg = `Dear *${g.name}*${familyNote},\n\nMrs. & Mr. Nanhen Husain and the Barkati Family cordially invite you to join us for the Dinner and Wedding celebrations of *Moheet Barkati & Amreen (Amirah)*.\n\n${dinnerSection}\n\n${shadiSection}\n\nWarm regards,\n*Fareed, Shareef, Haseeb & All Family*`;
       } else {
-        msg = `Assalamu Alaikum *${g.name}*${familyNote},\n\n` +
-          `Mrs. & Mr. Nanhen Husain cordially invite you to grace the *Nikah & Wedding* ceremony and *Dawat-e-Walima* of *Moheet Barkati & Amreen (Amirah)*.\n\n` +
-          `${shadiSection}\n\n` +
-          `${walimaSection}\n\n` +
-          `Eager to welcome you,\n*Liyaqat, Zahid, Fareed, Shareef & Haseeb*`;
+        msg = `Assalamu Alaikum *${g.name}*${familyNote},\n\nMrs. & Mr. Nanhen Husain cordially invite you to grace the *Nikah & Wedding* ceremony and *Dawat-e-Walima* of *Moheet Barkati & Amreen (Amirah)*.\n\n${shadiSection}\n\n${walimaSection}\n\nEager to welcome you,\n*Liyaqat, Zahid, Fareed, Shareef & Haseeb*`;
       }
       document.getElementById('waMessageText').value = msg;
     }
@@ -1324,7 +1545,6 @@
       const text = encodeURIComponent(document.getElementById('waMessageText').value);
       let phone = (activeWaGuest.mobile || '').replace(/\D/g, '');
       if (phone.length === 10) phone = '91' + phone;
-
       const waUrl = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
       activeWaGuest.status = 'Invited';
       selectedIds.delete(activeWaGuest.id);
@@ -1334,112 +1554,25 @@
       window.open(waUrl, '_blank');
     }
 
-    function exportCSV() {
-      const headers = ['Name', 'Moh/Vill', 'City', 'Mobile', 'Religion', 'Invite Type', 'Member Units', 'Status'];
-      const rows = guests.map(g => [
-        `"${(g.name || '').replace(/"/g, '""')}"`,
-        `"${(g.mohVill || '').replace(/"/g, '""')}"`,
-        `"${(g.city || '').replace(/"/g, '""')}"`,
-        `"${g.mobile || ''}"`,
-        `"${g.religion || ''}"`,
-        `"${g.inviteType || ''}"`,
-        `"${parseInt(g.units, 10) || getDefaultUnits(g.inviteType)}"`,
-        `"${g.status || ''}"`
-      ]);
-      const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Moheet_Amreen_Invitation_Status.csv';
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
     function escapeHtml(str) {
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
-const CURRENT_APP_VERSION = 1; // Har naye APK build par isko badha dein (e.g. 2, 3...)
-const FIREBASE_UPDATE_URL = 'https://shadi-invitation-default-rtdb.asia-southeast1.firebasedatabase.app/moheet_amreen_app_update.json';
 
-async function checkForAppUpdate() {
-  try {
-    const res = await fetch(FIREBASE_UPDATE_URL + '?t=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) return;
-    const data = await res.json();
-    if (data && data.versionCode > CURRENT_APP_VERSION && data.apkUrl) {
-      document.getElementById('latestVerText').textContent = 'v' + data.versionCode;
-      document.getElementById('downloadApkLink').href = data.apkUrl;
-      document.getElementById('updateModal').classList.add('open');
+    async function checkForAppUpdate() {
+      try {
+        const res = await fetch(FIREBASE_UPDATE_URL + '?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.versionCode > CURRENT_APP_VERSION && data.apkUrl) {
+          document.getElementById('latestVerText').textContent = 'v' + data.versionCode;
+          document.getElementById('downloadApkLink').href = data.apkUrl;
+          document.getElementById('updateModal').classList.add('open');
+        }
+      } catch (e) {}
     }
-  } catch (e) {}
-}
 
-// App khulte hi update check karein
-checkForAppUpdate();
     checkAuth();
-    const CURRENT_APP_VERSION = 1; // Har naye APK build par isko badha dein (e.g. 2, 3...)
-const FIREBASE_UPDATE_URL = 'https://shadi-invitation-default-rtdb.asia-southeast1.firebasedatabase.app/moheet_amreen_app_update.json';
-
-async function checkForAppUpdate() {
-  try {
-    const res = await fetch(FIREBASE_UPDATE_URL + '?t=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) return;
-    const data = await res.json();
-    if (data && data.versionCode > CURRENT_APP_VERSION && data.apkUrl) {
-      document.getElementById('latestVerText').textContent = 'v' + data.versionCode;
-      document.getElementById('downloadApkLink').href = data.apkUrl;
-      document.getElementById('updateModal').classList.add('open');
-    }
-  } catch (e) {}
-}
-
-// App khulte hi update check karein
-checkForAppUpdate();
+    checkForAppUpdate();
   </script>
-  <!-- App Update Notification Modal -->
-<div class="modal-backdrop" id="updateModal" style="z-index:10001;">
-  <div class="modal" style="max-width:380px; text-align:center;">
-    <div class="modal-header" style="justify-content:center;">
-      <h3>🚀 Naya App Update Available!</h3>
-    </div>
-    <div class="modal-body">
-      <p style="font-size:14px; color:#334155; margin-bottom:10px;">
-        Aapke app ka naya version (<strong id="latestVerText">v2</strong>) aa gaya hai.
-      </p>
-      <p style="font-size:12.5px; color:#64748b; margin-bottom:16px;">
-        Download karke install karein — purana app apne aap update (replace) ho jayega.
-      </p>
-      <a id="downloadApkLink" href="#" target="_blank" class="btn btn-primary" style="width:100%; text-decoration:none; margin-bottom:8px;">
-        ⬇️ Download &amp; Update Now
-      </a>
-      <button type="button" class="btn btn-secondary" style="width:100%;" onclick="closeModal('updateModal')">
-        Baad Mein (Later)
-      </button>
-    </div>
-  </div>
-</div>
-<!-- App Update Notification Modal -->
-<div class="modal-backdrop" id="updateModal" style="z-index:10001;">
-  <div class="modal" style="max-width:380px; text-align:center;">
-    <div class="modal-header" style="justify-content:center;">
-      <h3>🚀 Naya App Update Available!</h3>
-    </div>
-    <div class="modal-body">
-      <p style="font-size:14px; color:#334155; margin-bottom:10px;">
-        Aapke app ka naya version (<strong id="latestVerText">v2</strong>) aa gaya hai.
-      </p>
-      <p style="font-size:12.5px; color:#64748b; margin-bottom:16px;">
-        Download karke install karein — purana app apne aap update (replace) ho jayega.
-      </p>
-      <a id="downloadApkLink" href="#" target="_blank" class="btn btn-primary" style="width:100%; text-decoration:none; margin-bottom:8px;">
-        ⬇️ Download &amp; Update Now
-      </a>
-      <button type="button" class="btn btn-secondary" style="width:100%;" onclick="closeModal('updateModal')">
-        Baad Mein (Later)
-      </button>
-    </div>
-  </div>
-</div>
 </body>
 </html>
