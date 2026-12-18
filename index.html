@@ -355,7 +355,6 @@
             <button class="btn btn-outline-light" onclick="manualRefresh()">🔄 Refresh</button>
             <button class="btn btn-outline-light" onclick="openExportModal()">📤 Export</button>
             <button class="btn btn-outline-light" onclick="openChangeAuthModal()">🔑 ID/Pass</button>
-            <button class="btn btn-danger-light" onclick="resetAllStatus()">↺ Reset All</button>
             <button class="btn btn-outline-light" onclick="logoutUser()">🚪 Logout</button>
           </div>
         </div>
@@ -730,7 +729,7 @@
     const FIREBASE_DB_URL = FIREBASE_BASE_URL + '/moheet_amreen_guests.json';
     const FIREBASE_AUTH_URL = FIREBASE_BASE_URL + '/moheet_amreen_auth.json';
     const FIREBASE_UPDATE_URL = FIREBASE_BASE_URL + '/moheet_amreen_app_update.json';
-    const CURRENT_APP_VERSION = 2; // Har naye APK build par isko badha dein (e.g. 2, 3...)
+    const CURRENT_APP_VERSION = 2.1; // Har naye APK build par isko badha dein (e.g. 2, 3...)
 
     const DEFAULT_USER = 'MA';
     const DEFAULT_PASS = '3310';
@@ -1218,18 +1217,7 @@
         renderViews();
       }
     }
-
-    function resetAllStatus() {
-      const invitedCount = guests.filter(g => g.status === 'Invited').length;
-      if (invitedCount === 0) { showToast('Koi Invited guest nahi hai.'); return; }
-      if (confirm(`Kya aap sabhi ${invitedCount} Invited guests ko wapas Pending list mein reset karna chahte hain?`)) {
-        guests.forEach(g => g.status = 'Pending');
-        selectedIds.clear();
-        saveToStorage();
-        switchViewTab('Pending');
-      }
-    }
-
+    
     function deleteGuest(id) {
       const g = guests.find(item => item.id === id);
       if (!g) return;
