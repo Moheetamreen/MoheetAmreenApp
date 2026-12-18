@@ -1378,8 +1378,48 @@ async function checkForAppUpdate() {
 // App khulte hi update check karein
 checkForAppUpdate();
     checkAuth();
+    const CURRENT_APP_VERSION = 1; // Har naye APK build par isko badha dein (e.g. 2, 3...)
+const FIREBASE_UPDATE_URL = 'https://shadi-invitation-default-rtdb.asia-southeast1.firebasedatabase.app/moheet_amreen_app_update.json';
+
+async function checkForAppUpdate() {
+  try {
+    const res = await fetch(FIREBASE_UPDATE_URL + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data && data.versionCode > CURRENT_APP_VERSION && data.apkUrl) {
+      document.getElementById('latestVerText').textContent = 'v' + data.versionCode;
+      document.getElementById('downloadApkLink').href = data.apkUrl;
+      document.getElementById('updateModal').classList.add('open');
+    }
+  } catch (e) {}
+}
+
+// App khulte hi update check karein
+checkForAppUpdate();
   </script>
   <!-- App Update Notification Modal -->
+<div class="modal-backdrop" id="updateModal" style="z-index:10001;">
+  <div class="modal" style="max-width:380px; text-align:center;">
+    <div class="modal-header" style="justify-content:center;">
+      <h3>🚀 Naya App Update Available!</h3>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:14px; color:#334155; margin-bottom:10px;">
+        Aapke app ka naya version (<strong id="latestVerText">v2</strong>) aa gaya hai.
+      </p>
+      <p style="font-size:12.5px; color:#64748b; margin-bottom:16px;">
+        Download karke install karein — purana app apne aap update (replace) ho jayega.
+      </p>
+      <a id="downloadApkLink" href="#" target="_blank" class="btn btn-primary" style="width:100%; text-decoration:none; margin-bottom:8px;">
+        ⬇️ Download &amp; Update Now
+      </a>
+      <button type="button" class="btn btn-secondary" style="width:100%;" onclick="closeModal('updateModal')">
+        Baad Mein (Later)
+      </button>
+    </div>
+  </div>
+</div>
+<!-- App Update Notification Modal -->
 <div class="modal-backdrop" id="updateModal" style="z-index:10001;">
   <div class="modal" style="max-width:380px; text-align:center;">
     <div class="modal-header" style="justify-content:center;">
