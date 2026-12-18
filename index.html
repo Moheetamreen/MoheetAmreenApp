@@ -1408,7 +1408,7 @@
       showToast(`✅ ${added} Guests Added!`);
     }
 
-    /* Export Modal Logic */
+/* Export Modal Logic (Works inside Android APK + Browser) */
     function openExportModal() {
       document.getElementById('notesPreviewWrap').style.display = 'none';
       document.getElementById('exportModal').classList.add('open');
@@ -1421,13 +1421,92 @@
       return guests;
     }
 
-    function exportAsPDF() {
-      closeModal('exportModal');
-      setTimeout(() => { window.print(); }, 200);
+    async function saveAndShareFile(fileName, content, mimeType) {
+      // 1. Agar Capacitor Android App ke andar hai to Native Filesystem + Share use karein
+      if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) {
+        try {
+          const Filesystem = window.Capacitor.Plugins.Filesystem;
+          const Share = window.Capacitor.Plugins.Share;
+          const base64Data = btoa(unescape(encodeURIComponent(content)));
+
+          const saved = await Filesystem.writeFile({
+            path: fileName,
+            data: base64Data,
+            directory: 'CACHE'
+          });
+
+          await Share.share({
+            title: fileName,
+            url: saved.uri,
+            dialogTitle: 'File Save ya Share Karein'
+          });
+          showToast('✅ File Ready! Save/Share karein');
+          return true;
+        } catch (err) {
+          console.error('Native export error:', err);
+        }
+      }
+
+      // 2. Normal Mobile/Desktop Browser ke liye direct download
+      try {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('✅ File Downloaded!');
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function exportAsPDF() {
+      const list = getExportGuests();
+      const scope = document.getElementById('exportScope').value;
+      const totalMembers = list.reduce((s, g) => s + (parseInt(g.units, 10) || getDefaultUnits(g.inviteType)), 0);
+
+      let rowsHtml = '';
+      list.forEach((g, i) => {
+        const u = parseInt(g.units, 10) || getDefaultUnits(g.inviteType);
+        rowsHtml += `<tr>
+          <td>${i + 1}</td>
+          <td>${escapeHtml(g.name)}</td>
+          <td>${escapeHtml(g.mohVill)}</td>
+          <td>${escapeHtml(g.city)}</td>
+          <td>${escapeHtml(g.mobile || '-')}</td>
+          <td>${escapeHtml(g.religion)}</td>
+          <td>${escapeHtml(g.inviteType)} (${u})</td>
+          <td>${escapeHtml(g.status)}</td>
+        </tr>`;
+      });
+
+      const htmlDoc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Moheet Weds Amreen - ${scope}</title>
+        <style>body{font-family:Arial,sans-serif;padding:14px;color:#111}h2{color:#06285b;margin-bottom:4px}
+        table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}
+        th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}th{background:#06285b;color:#fff}</style></head>
+        <body><h2>Moheet Weds Amreen — Guest List (${scope})</h2>
+        <p>Total Guests: <b>${list.length}</b> | Total Members: <b>${totalMembers}</b></p>
+        <table><thead><tr><th>#</th><th>Name</th><th>Moh/Vill</th><th>City</th><th>Mobile</th><th>Religion</th><th>Type (Unit)</th><th>Status</th></tr></thead>
+        <tbody>${rowsHtml}</tbody></table></body></html>`;
+
+      // Android App mein printable HTML file share karein (Chrome/PDF mein khul kar Print/Save PDF ho jayegi)
+      if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) {
+        await saveAndShareFile(`Moheet_Amreen_${scope}.html`, htmlDoc, 'text/html;charset=utf-8');
+        closeModal('exportModal');
+      } else {
+        closeModal('exportModal');
+        setTimeout(() => { window.print(); }, 200);
+      }
     }
 
     async function exportAsExcelCSV() {
       const list = getExportGuests();
+      const scope = document.getElementById('exportScope').value;
       const headers = ['Name', 'Moh/Vill', 'City', 'Mobile', 'Religion', 'Invite Type', 'Member Units', 'Status'];
       const rows = list.map(g => [
         `"${(g.name || '').replace(/"/g, '""')}"`,
@@ -1439,23 +1518,15 @@
         `"${parseInt(g.units, 10) || getDefaultUnits(g.inviteType)}"`,
         `"${g.status || ''}"`
       ]);
-      const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
 
-      if (navigator.share) {
-        try {
-          const file = new File([csvContent], 'Moheet_Amreen_Guest_List.csv', { type: 'text/csv' });
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            await navigator.share({ files: [file], title: 'Wedding Guest List (Excel CSV)' });
-            showToast('✅ Exported!');
-            return;
-          }
-        } catch (e) {}
+      const ok = await saveAndShareFile(`Moheet_Amreen_${scope}.csv`, csvContent, 'text/csv;charset=utf-8;');
+      if (!ok) {
+        document.getElementById('notesPreviewText').value = csvContent;
+        document.getElementById('notesPreviewWrap').style.display = 'block';
+        copyTextFallback(csvContent);
+        showToast('📊 CSV Copied!');
       }
-
-      document.getElementById('notesPreviewText').value = csvContent;
-      document.getElementById('notesPreviewWrap').style.display = 'block';
-      copyTextFallback(csvContent);
-      showToast('📊 CSV Copied & Ready!');
     }
 
     async function exportToMobileNotes() {
@@ -1475,6 +1546,17 @@
       document.getElementById('notesPreviewWrap').style.display = 'block';
       copyTextFallback(text);
 
+      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share) {
+        try {
+          await window.Capacitor.Plugins.Share.share({
+            title: `Moheet Weds Amreen (${scope})`,
+            text: text,
+            dialogTitle: 'Notes ya WhatsApp mein Save karein'
+          });
+          showToast('📝 Shared!');
+          return;
+        } catch (e) {}
+      }
       if (navigator.share) {
         try {
           await navigator.share({ title: 'Moheet Weds Amreen Guest List', text });
