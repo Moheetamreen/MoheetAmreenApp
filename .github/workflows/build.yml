@@ -42,15 +42,15 @@ jobs:
           npx @capacitor/assets generate --android
           npx cap sync android
 
+      - name: Use Fixed Debug Keystore
+        run: |
+          mkdir -p ~/.android
+          if [ -f "debug.keystore" ]; then cp debug.keystore ~/.android/debug.keystore; fi
+
       - name: Build Debug APK
         run: |
           cd android
           chmod +x gradlew
-- name: Use Fixed Debug Keystore
-  run: |
-    mkdir -p ~/.android
-    if [ -f "debug.keystore" ]; then cp debug.keystore ~/.android/debug.keystore; fi
-
           ./gradlew assembleDebug
 
       - name: Publish Direct APK Release
